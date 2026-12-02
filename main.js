@@ -42,14 +42,14 @@
         <div class="card__media">
           <span class="card__tag">${LINES[p.line]}</span>
           <span class="card__num">${String(i + 1).padStart(2, "0")}</span>
-          <img src="assets/web/${p.img}.webp" alt="${p.name}" loading="lazy" width="560" height="934">
+          <div class="card__vial"><img src="assets/web/${p.img}.webp" alt="${p.name}" loading="lazy" width="560" height="934"></div>
         </div>
         <div class="card__body">
           <div>
             <h3 class="card__name">${p.name}</h3>
             <p class="card__sub">${p.sub}</p>
           </div>
-          <a class="card__cta" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener" aria-label="Consultar ${p.name} por WhatsApp">→</a>
+          <a class="card__cta" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener" aria-label="Pedir ${p.name} por WhatsApp"><span>Pedir<span class="only-sm">&nbsp;por WhatsApp</span></span><span class="arr">→</span></a>
         </div>
       </article>`;
   }).join("");
@@ -157,12 +157,12 @@
   const btnSound = $("#capsuleSound");
   const time = $("#capsuleTime");
   let videoOk = true;
-
-  sources[sources.length - 1].addEventListener("error", () => {
-    videoOk = false;
-    capsule.classList.add("no-video");
-  });
-  video.addEventListener("error", () => { videoOk = false; capsule.classList.add("no-video"); });
+  const videoReady = () => capsule.classList.remove("no-video");
+  const videoFail = () => { videoOk = false; capsule.classList.add("no-video"); };
+  ["loadeddata", "canplay", "playing"].forEach((ev) => video.addEventListener(ev, videoReady));
+  sources[sources.length - 1].addEventListener("error", videoFail);
+  video.addEventListener("error", videoFail);
+  if (video.readyState >= 2) videoReady();
 
   const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
   video.addEventListener("timeupdate", () => { time.textContent = fmt(video.currentTime); });
@@ -192,6 +192,12 @@
   const heroVials = $(".hero__vials");
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
+  let scrollQueued = false;
+  function requestScroll() {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    requestAnimationFrame(() => { scrollQueued = false; onScroll(); });
+  }
   function onScroll() {
     const y = window.scrollY;
     const vh = window.innerHeight;
@@ -201,8 +207,8 @@
     lastY = y;
 
     if (!reduced && y < vh * 1.2) {
-      heroBg.style.transform = `translate3d(0, ${y * 0.25}px, 0)`;
-      heroVials.style.translate = `0 ${y * -0.12}px`;
+      heroBg.style.transform = `translate3d(0, ${(y * 0.22).toFixed(1)}px, 0)`;
+      heroVials.style.translate = `0 ${(y * -0.12).toFixed(1)}px`;
     }
 
     // palabras
@@ -211,13 +217,13 @@
     const lit = Math.round(p * words.length);
     words.forEach((w, i) => w.classList.toggle("is-on", i < lit));
 
-    // video
-    const fr = capsule.getBoundingClientRect();
-    const s = clamp((vh - fr.top) / (vh * 0.9));
-    frame.style.setProperty("--s", (0.86 + s * 0.14).toFixed(4));
+    // video: se abre a todo lo ancho al entrar
+    const fr = frame.getBoundingClientRect();
+    const s = clamp((vh - fr.top) / (vh * 0.75));
+    frame.style.setProperty("--c", (7 * (1 - s)).toFixed(2));
   }
-  addEventListener("scroll", onScroll, { passive: true });
-  addEventListener("resize", onScroll);
+  addEventListener("scroll", requestScroll, { passive: true });
+  addEventListener("resize", requestScroll);
   onScroll();
 
   /* ---------------------------------------------------------
@@ -232,17 +238,30 @@
   }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
   $$(".reveal, .reveal-img").forEach((el) => io.observe(el));
 
-  // tarjetas con escalonado
+  // tarjetas: el vial entra desde el costado (izq. o der. según su columna)
   const cards = $$(".card");
+  function setDirs() {
+    const mid = grid.getBoundingClientRect().left + grid.clientWidth / 2;
+    cards.forEach((c) => {
+      if (c.classList.contains("is-hidden")) return;
+      const r = c.getBoundingClientRect();
+      c.dataset.dir = r.left + r.width / 2 < mid ? "l" : "r";
+    });
+  }
   const cardIO = new IntersectionObserver((entries) => {
-    const visible = entries.filter((e) => e.isIntersecting);
+    const visible = entries.filter((e) => e.isIntersecting)
+      .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left);
     visible.forEach((e, i) => {
-      e.target.style.transitionDelay = `${i * 70}ms`;
+      $(".card__vial", e.target).style.transitionDelay = `${i * 90}ms`;
+      $(".card__body", e.target).style.transitionDelay = `${i * 90 + 250}ms`;
       e.target.classList.add("is-in");
       cardIO.unobserve(e.target);
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.3 });
+  setDirs();
   cards.forEach((c) => cardIO.observe(c));
+  let rT;
+  addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(setDirs, 150); });
 
   /* ---------------------------------------------------------
      Filtros
@@ -250,16 +269,15 @@
   const filterBtns = $$("#filters button");
   function applyFilter(key) {
     filterBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.filter === key));
-    let n = 0;
     cards.forEach((c) => {
       const show = key === "all" || c.dataset.line === key;
       c.classList.toggle("is-hidden", !show);
-      if (show) {
-        c.classList.remove("is-in");
-        c.style.transitionDelay = `${n++ * 55}ms`;
-        requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add("is-in")));
-      }
+      c.classList.remove("is-in");
+      cardIO.unobserve(c);
     });
+    setDirs();
+    // reinicia la entrada lateral de las tarjetas visibles
+    requestAnimationFrame(() => cards.forEach((c) => { if (!c.classList.contains("is-hidden")) cardIO.observe(c); }));
   }
   filterBtns.forEach((b) => b.addEventListener("click", () => applyFilter(b.dataset.filter)));
 
