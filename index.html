@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GNXYZ — Elite Bodies</title>
-  <meta name="description" content="GNXYZ Elite Bodies. Suplementación avanzada que combina ciencia, innovación y calidad. Pureza verificada ≥99%.">
-  <meta name="theme-color" content="#0b0b0b">
+  <meta name="description" content="GNXYZ Elite Bodies. Grado de investigación con pureza verificada ≥99% por lote.">
+  <meta name="theme-color" content="#080808">
   <link rel="icon" type="image/png" href="assets/web/logo-sm.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,9 +13,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <link rel="preload" as="image" href="assets/web/logo-mark.png">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body class="is-loading">
+
+  <!-- ============ FONDO AURORA (animado) ============ -->
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora__layer aurora__layer--violet" id="auroraViolet">
+      <i class="blob blob--v1"></i><i class="blob blob--v2"></i><i class="blob blob--v3"></i><i class="blob blob--v4"></i>
+    </div>
+    <div class="aurora__layer aurora__layer--mono" id="auroraMono">
+      <i class="blob blob--m1"></i><i class="blob blob--m2"></i><i class="blob blob--m3"></i><i class="blob blob--m4"></i>
+    </div>
+    <div class="aurora__grain"></div>
+  </div>
 
   <!-- ============ LOADER ============ -->
   <div class="loader" id="loader" aria-hidden="true">
@@ -44,7 +55,6 @@
     </a>
     <nav class="nav__links" aria-label="Principal">
       <a href="#producto">Producto</a>
-      <a href="#capsula">Cápsula</a>
       <a href="#lineas">Líneas</a>
       <a href="#catalogo">Catálogo</a>
       <a href="#contacto">Contacto</a>
@@ -55,7 +65,6 @@
 
   <div class="menu" id="menu">
     <a href="#producto">Producto</a>
-    <a href="#capsula">Cápsula</a>
     <a href="#lineas">Líneas</a>
     <a href="#catalogo">Catálogo</a>
     <a href="#contacto">Contacto</a>
@@ -65,22 +74,21 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="inicio">
-      <div class="hero__bg" data-parallax="0.25">
+      <div class="hero__bg">
         <img src="assets/web/adn-bn.webp" alt="">
       </div>
-      <div class="hero__grain"></div>
 
       <div class="hero__content wrap">
-        <p class="eyebrow hero__eyebrow"><span class="dot"></span>Suplementación avanzada</p>
+        <p class="eyebrow hero__eyebrow"><span class="dot"></span>Grado investigación · Pureza ≥99%</p>
         <h1 class="hero__title">
           <span class="line"><span>Eleva tu</span></span>
           <span class="line"><span class="italic">estándar.</span></span>
         </h1>
         <div class="hero__row">
-          <p class="hero__lead">Ciencia, innovación y calidad para acompañar el bienestar y la evolución de tu rutina.</p>
+          <p class="hero__lead">Fórmulas liofilizadas, validadas por lote mediante HPLC y EM.</p>
           <div class="hero__actions">
             <a href="#catalogo" class="btn btn--light">Ver catálogo</a>
-            <a href="#capsula" class="btn btn--ghost"><span class="play"></span>Ver la cápsula</a>
+            <a href="#contacto" class="btn btn--ghost">Contacto</a>
           </div>
         </div>
       </div>
@@ -92,14 +100,14 @@
       </div>
 
       <div class="hero__foot wrap">
-        <span>Pureza ≥99%</span>
+        <span>Lote verificado</span>
         <span>HPLC · EM</span>
-        <span class="hide-sm">18 fórmulas</span>
+        <span class="hide-sm">Liofilizado</span>
         <span class="scroll-cue">Scroll<i></i></span>
       </div>
     </section>
 
-    <!-- ============ PRODUCTO / INFO ============ -->
+    <!-- ============ PRODUCTO ============ -->
     <section class="intro" id="producto">
       <div class="wrap">
         <div class="section-head">
@@ -108,66 +116,15 @@
         </div>
 
         <p class="statement" data-words>
-          GNXYZ es una marca especializada en suplementación avanzada. Desarrollamos productos para personas que buscan integrar nuevas soluciones a un estilo de vida activo, moderno y consciente.
+          Ciencia aplicada al rendimiento. Cada lote se sintetiza y se valida mediante HPLC y EM.
         </p>
 
-        <div class="intro__grid">
-          <figure class="intro__media reveal-img">
-            <img src="assets/web/atleta-1-bn.webp" alt="Atleta en movimiento" loading="lazy">
-            <figcaption>Elite Bodies — 2026</figcaption>
-          </figure>
-
-          <div class="intro__cols">
-            <div class="intro__col reveal">
-              <h3>Para quienes quieren verse y sentirse mejor.</h3>
-              <p>Personas activas que buscan cuidar su cuerpo, su energía y su rendimiento en el día a día. Para quienes valoran la ciencia, el bienestar y la constancia como parte de su rutina.</p>
-            </div>
-            <div class="intro__col reveal">
-              <h3>Convierte bienestar en rendimiento.</h3>
-              <p>Evolución sostenible: acompañamos a las personas a cuidar su energía, mejorar su estilo de vida y avanzar hacia una versión más fuerte, activa y consciente de sí mismas.</p>
-            </div>
-
-            <dl class="stats reveal">
-              <div><dt>≥99%</dt><dd>Pureza verificada por lote</dd></div>
-              <div><dt>18</dt><dd>Fórmulas en catálogo</dd></div>
-              <div><dt>24h</dt><dd>Envío en un día laborable</dd></div>
-            </dl>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ CÁPSULA / VIDEO ============ -->
-    <section class="capsule no-video" id="capsula">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="idx">02</span>
-          <span class="eyebrow">Cápsula</span>
-        </div>
-        <div class="capsule__head">
-          <h2 class="title reveal">De qué se trata.</h2>
-          <p class="muted reveal">Un recorrido breve por la marca, el proceso y el producto.</p>
-        </div>
-      </div>
-
-      <div class="capsule__stage" id="capsuleStage">
-        <div class="capsule__frame" id="capsuleFrame">
-          <video id="capsuleVideo" muted loop playsinline preload="metadata">
-            <source src="cápsula.mp4" type="video/mp4">
-            <source src="capsula.mp4" type="video/mp4">
-          </video>
-          <div class="capsule__placeholder" id="capsulePlaceholder">
-            <img src="assets/web/logo-mark.png" alt="">
-            <span>Video próximamente</span>
-          </div>
-          <div class="capsule__ui">
-            <button class="capsule__btn" id="capsulePlay" aria-label="Reproducir / pausar">
-              <span class="i-play"></span><span class="i-pause"></span>
-            </button>
-            <button class="capsule__btn capsule__btn--txt" id="capsuleSound" aria-label="Activar sonido">Sonido: off</button>
-            <span class="capsule__time" id="capsuleTime">00:00</span>
-          </div>
-        </div>
+        <dl class="stats reveal">
+          <div><dt>≥99%</dt><dd>Pureza verificada</dd></div>
+          <div><dt>HPLC</dt><dd>Análisis por lote</dd></div>
+          <div><dt>18</dt><dd>Fórmulas</dd></div>
+          <div class="hide-sm"><dt>1 día</dt><dd>Envío, día laborable</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -175,34 +132,34 @@
     <section class="lines" id="lineas">
       <div class="wrap">
         <div class="section-head">
-          <span class="idx">03</span>
+          <span class="idx">02</span>
           <span class="eyebrow">Líneas</span>
         </div>
         <h2 class="title reveal">Cuatro líneas.<br><span class="muted">Un mismo estándar.</span></h2>
 
         <ul class="lines__list" id="linesList">
-          <li class="line-row reveal" data-filter="gh" data-img="assets/web/atleta-2-bn.webp">
+          <li class="line-row reveal" data-filter="gh" data-img="assets/web/adn-bn.webp">
             <span class="line-row__n">01</span>
             <span class="line-row__name">Liberación de GH</span>
-            <span class="line-row__desc">Recuperación, composición corporal y bienestar metabólico.</span>
+            <span class="line-row__desc">Recuperación y composición corporal.</span>
             <span class="line-row__count">05</span>
           </li>
           <li class="line-row reveal" data-filter="glp" data-img="assets/web/glp-portada-bn.webp">
             <span class="line-row__n">02</span>
             <span class="line-row__name">GLP</span>
-            <span class="line-row__desc">Control de peso, metabolismo de grasas y salud cardiometabólica.</span>
+            <span class="line-row__desc">Control de peso y salud cardiometabólica.</span>
             <span class="line-row__count">03</span>
           </li>
           <li class="line-row reveal" data-filter="metabolico" data-img="assets/web/metabolismo-portada-bn.webp">
             <span class="line-row__n">03</span>
             <span class="line-row__name">Metabólico</span>
-            <span class="line-row__desc">Energía celular, función mitocondrial y equilibrio metabólico.</span>
+            <span class="line-row__desc">Energía celular y función mitocondrial.</span>
             <span class="line-row__count">04</span>
           </li>
           <li class="line-row reveal" data-filter="health" data-img="assets/web/health-portada-bn.webp">
             <span class="line-row__n">04</span>
             <span class="line-row__name">Health</span>
-            <span class="line-row__desc">Recuperación tisular, reparación celular y bienestar dérmico.</span>
+            <span class="line-row__desc">Reparación tisular y bienestar dérmico.</span>
             <span class="line-row__count">06</span>
           </li>
         </ul>
@@ -214,7 +171,7 @@
     <section class="catalog" id="catalogo">
       <div class="wrap">
         <div class="section-head">
-          <span class="idx">04</span>
+          <span class="idx">03</span>
           <span class="eyebrow">Catálogo</span>
         </div>
         <div class="catalog__head">
@@ -232,33 +189,33 @@
       </div>
     </section>
 
-    <!-- ============ CALIDAD ============ -->
+    <!-- ============ ESTÁNDAR ============ -->
     <section class="quality">
       <div class="wrap">
         <div class="section-head">
-          <span class="idx">05</span>
+          <span class="idx">04</span>
           <span class="eyebrow">Estándar</span>
         </div>
         <div class="quality__grid">
           <article class="reveal">
             <span class="q-n">/01</span>
-            <h3>Grado de investigación</h3>
-            <p>Cada lote se sintetiza y valida mediante análisis avanzados de HPLC y EM para lograr una consistencia inigualable.</p>
+            <h3>Grado investigación</h3>
+            <p>Síntesis validada por HPLC y EM.</p>
           </article>
           <article class="reveal">
             <span class="q-n">/02</span>
-            <h3>Pureza verificada ≥99%</h3>
-            <p>Se verifican los niveles de pureza de cada lote, garantizando reproducibilidad e integridad.</p>
+            <h3>Pureza ≥99%</h3>
+            <p>Verificada en cada lote.</p>
           </article>
           <article class="reveal">
             <span class="q-n">/03</span>
-            <h3>Envío rápido</h3>
-            <p>Desde nuestro centro de distribución en un día laborable. Gratis en pedidos superiores a $5,000.</p>
+            <h3>Envío en un día laborable</h3>
+            <p>Gratis en pedidos mayores a $5,000.</p>
           </article>
           <article class="reveal">
             <span class="q-n">/04</span>
-            <h3>Pagos seguros</h3>
-            <p>Todas las transacciones se protegen mediante pasarelas cifradas, para tu total tranquilidad.</p>
+            <h3>Pago seguro</h3>
+            <p>Pasarelas cifradas.</p>
           </article>
         </div>
       </div>
@@ -266,10 +223,9 @@
 
     <!-- ============ CONTACTO ============ -->
     <section class="contact" id="contacto">
-      <div class="contact__bg"><img src="assets/web/atleta-2-bn.webp" alt="" loading="lazy"></div>
       <div class="wrap">
         <div class="section-head">
-          <span class="idx">06</span>
+          <span class="idx">05</span>
           <span class="eyebrow">Contacto</span>
         </div>
         <h2 class="contact__title reveal">Hablemos<span class="italic">.</span></h2>
@@ -301,7 +257,7 @@
   <footer class="footer">
     <div class="wrap footer__inner">
       <img src="assets/web/logo.png" alt="GNXYZ Elite Bodies" class="footer__logo" loading="lazy">
-      <p class="footer__legal">Productos para uso exclusivo de investigación. No destinados a diagnosticar, tratar o prevenir enfermedades. Consulta a un profesional de la salud.</p>
+      <p class="footer__legal">Productos para uso exclusivo de investigación. No destinados a diagnosticar, tratar o prevenir enfermedades.</p>
       <div class="footer__bottom">
         <span>© 2026 GNXYZ — Derechos reservados</span>
         <a href="#inicio" class="to-top">Volver arriba ↑</a>
@@ -309,6 +265,6 @@
     </div>
   </footer>
 
-  <script src="main.js?v=5"></script>
+  <script src="main.js?v=9"></script>
 </body>
 </html>
