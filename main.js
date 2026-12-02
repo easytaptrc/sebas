@@ -16,32 +16,31 @@
   const PRODUCTS = [
     { name: "Somatropin",   sub: "Human Growth Hormone",            line: "gh",         img: "somatropin" },
     { name: "HGH Frag",     sub: "HGH Frag 176-191",                line: "gh",         img: "hgh-frag" },
-    { name: "Ipamorelin",   sub: "Péptido secretagogo",             line: "gh",         img: "ipamorelin" },
+    { name: "Ipamorelin",   sub: "Polvo liofilizado",             line: "gh",         img: "ipamorelin" },
     { name: "Tesamorelin",  sub: "GHRH (1-44)",                     line: "gh",         img: "tesamorelin" },
     { name: "IGF-1",        sub: "Insulin-like Growth Factor 1",    line: "gh",         img: "igf1" },
     { name: "Retatrutide",  sub: "GLP-1 · GIP · Glucagón",          line: "glp",        img: "reta" },
     { name: "Tirzepatide",  sub: "GIP · GLP-1",                     line: "glp",        img: "tirzepatide" },
     { name: "Semaglutide",  sub: "GLP-1",                           line: "glp",        img: "semaglutide" },
-    { name: "MOTS-C",       sub: "Péptido mitocondrial",            line: "metabolico", img: "mots-c" },
+    { name: "MOTS-C",       sub: "Polvo liofilizado",            line: "metabolico", img: "mots-c" },
     { name: "NAD+",         sub: "Nicotinamide Adenine Dinucleotide", line: "metabolico", img: "nad" },
     { name: "HCG 5000 UI",  sub: "Human Chorionic Gonadotropin",    line: "metabolico", img: "hcg" },
     { name: "SS-31",        sub: "Elamipretide 5 mg",               line: "metabolico", img: "ss31" },
     { name: "BPC 157",      sub: "Pentadecapéptido · 15 aminoácidos", line: "health",   img: "bpc-157" },
     { name: "TB 500",       sub: "Thymosin Beta-4",                 line: "health",     img: "tb-500" },
-    { name: "BPC 157 + TB 500", sub: "Blend de recuperación",       line: "health",     img: "bpc-tb" },
+    { name: "BPC 157 + TB 500", sub: "Pentadecapéptido · Thymosin Beta-4",       line: "health",     img: "bpc-tb" },
     { name: "GHK-Cu",       sub: "Copper Glycyl-Histidyl-Lysine",   line: "health",     img: "ghk-cu" },
     { name: "GLOW",         sub: "GHK-Cu · TB 500 · BPC 157",       line: "health",     img: "glow" },
     { name: "KLOW",         sub: "GHK-Cu · TB 500 · BPC 157 · KPV", line: "health",     img: "klow" },
   ];
 
   const grid = $("#grid");
-  grid.innerHTML = PRODUCTS.map((p, i) => {
+  grid.innerHTML = PRODUCTS.map((p) => {
     const msg = encodeURIComponent(`Hola, me interesa ${p.name}.`);
     return `
       <article class="card" data-line="${p.line}">
         <div class="card__media">
           <span class="card__tag">${LINES[p.line]}</span>
-          <span class="card__num">${String(i + 1).padStart(2, "0")}</span>
           <div class="card__vial"><img src="assets/web/${p.img}.webp" alt="${p.name}" loading="lazy" width="560" height="934"></div>
         </div>
         <div class="card__body">
@@ -65,7 +64,7 @@
   const MIN_TIME = reduced ? 300 : 2300;
   const critical = [
     "assets/web/logo-mark.png",
-    "assets/web/adn.webp",
+    "assets/web/adn-bn.webp",
     "assets/web/ghk-cu.webp",
     "assets/web/bpc-157.webp",
     "assets/web/tb-500.webp",
@@ -147,49 +146,12 @@
   const words = $$(".w", statement);
 
   /* ---------------------------------------------------------
-     Video cápsula
-     --------------------------------------------------------- */
-  const capsule = $("#capsula");
-  const frame = $("#capsuleFrame");
-  const video = $("#capsuleVideo");
-  const sources = $$("source", video);
-  const btnPlay = $("#capsulePlay");
-  const btnSound = $("#capsuleSound");
-  const time = $("#capsuleTime");
-  let videoOk = true;
-  const videoReady = () => capsule.classList.remove("no-video");
-  const videoFail = () => { videoOk = false; capsule.classList.add("no-video"); };
-  ["loadeddata", "canplay", "playing"].forEach((ev) => video.addEventListener(ev, videoReady));
-  sources[sources.length - 1].addEventListener("error", videoFail);
-  video.addEventListener("error", videoFail);
-  if (video.readyState >= 2) videoReady();
-
-  const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-  video.addEventListener("timeupdate", () => { time.textContent = fmt(video.currentTime); });
-  video.addEventListener("play", () => frame.classList.remove("is-paused"));
-  video.addEventListener("pause", () => frame.classList.add("is-paused"));
-
-  let userPaused = false;
-  btnPlay.addEventListener("click", () => {
-    if (video.paused) { userPaused = false; video.play().catch(() => {}); }
-    else { userPaused = true; video.pause(); }
-  });
-  btnSound.addEventListener("click", () => {
-    video.muted = !video.muted;
-    btnSound.textContent = `Sonido: ${video.muted ? "off" : "on"}`;
-  });
-
-  new IntersectionObserver(([e]) => {
-    if (!videoOk) return;
-    if (e.isIntersecting && !userPaused) video.play().catch(() => frame.classList.add("is-paused"));
-    else if (!e.isIntersecting) video.pause();
-  }, { threshold: 0.35 }).observe(frame);
-
-  /* ---------------------------------------------------------
-     Scroll: nav, palabras, escala del video, parallax
+     Scroll: nav, palabras, fondo aurora, parallax
      --------------------------------------------------------- */
   const heroBg = $(".hero__bg");
   const heroVials = $(".hero__vials");
+  const auroraViolet = $("#auroraViolet");
+  const auroraMono = $("#auroraMono");
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
   let scrollQueued = false;
@@ -217,10 +179,10 @@
     const lit = Math.round(p * words.length);
     words.forEach((w, i) => w.classList.toggle("is-on", i < lit));
 
-    // video: se abre a todo lo ancho al entrar
-    const fr = frame.getBoundingClientRect();
-    const s = clamp((vh - fr.top) / (vh * 0.75));
-    frame.style.setProperty("--c", (7 * (1 - s)).toFixed(2));
+    // fondo aurora: morado al inicio -> gris / blanco / negro al bajar
+    const a = clamp(y / (vh * 0.9));
+    auroraViolet.style.opacity = (1 - a * 0.7).toFixed(3);
+    auroraMono.style.opacity = a.toFixed(3);
   }
   addEventListener("scroll", requestScroll, { passive: true });
   addEventListener("resize", requestScroll);
