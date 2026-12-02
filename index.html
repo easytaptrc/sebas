@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <link rel="preload" as="image" href="assets/web/logo-mark.png">
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="styles.css?v=16">
 </head>
 <body class="is-loading">
 
@@ -74,8 +74,10 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="inicio">
-      <div class="hero__bg">
-        <img src="assets/web/adn-bn.webp" alt="">
+      <div class="hero__fade">
+        <div class="hero__bg">
+          <img src="assets/web/adn-bn.webp" alt="">
+        </div>
       </div>
 
       <div class="hero__content wrap">
@@ -113,30 +115,24 @@
         <div class="section-head">
           <span class="idx">01</span>
           <span class="eyebrow">El producto</span>
+          <dl class="stats reveal">
+            <div><dt>≥99%</dt><dd>Pureza verificada</dd></div>
+            <div><dt>HPLC</dt><dd>Análisis por lote</dd></div>
+            <div><dt>18</dt><dd>Fórmulas</dd></div>
+            <div class="hide-sm"><dt>1 día</dt><dd>Envío, día laborable</dd></div>
+          </dl>
         </div>
 
         <p class="statement" data-words>
           Ciencia aplicada al rendimiento. Cada lote se sintetiza y se valida mediante HPLC y EM.
         </p>
-
-        <dl class="stats reveal">
-          <div><dt>≥99%</dt><dd>Pureza verificada</dd></div>
-          <div><dt>HPLC</dt><dd>Análisis por lote</dd></div>
-          <div><dt>18</dt><dd>Fórmulas</dd></div>
-          <div class="hide-sm"><dt>1 día</dt><dd>Envío, día laborable</dd></div>
-        </dl>
       </div>
     </section>
 
     <!-- ============ LÍNEAS ============ -->
     <section class="lines" id="lineas">
       <div class="wrap">
-        <div class="section-head">
-          <span class="idx">02</span>
-          <span class="eyebrow">Líneas</span>
-        </div>
-        <h2 class="title reveal">Cuatro líneas.<br><span class="muted">Un mismo estándar.</span></h2>
-
+        <h2 class="sr-only">Líneas</h2>
         <ul class="lines__list" id="linesList">
           <li class="line-row reveal" data-filter="gh" data-img="assets/web/adn-bn.webp">
             <span class="line-row__n">01</span>
@@ -171,7 +167,7 @@
     <section class="catalog" id="catalogo">
       <div class="wrap">
         <div class="section-head">
-          <span class="idx">03</span>
+          <span class="idx">02</span>
           <span class="eyebrow">Catálogo</span>
         </div>
         <div class="catalog__head">
@@ -193,7 +189,7 @@
     <section class="quality">
       <div class="wrap">
         <div class="section-head">
-          <span class="idx">04</span>
+          <span class="idx">03</span>
           <span class="eyebrow">Estándar</span>
         </div>
         <div class="quality__grid">
@@ -225,7 +221,7 @@
     <section class="contact" id="contacto">
       <div class="wrap">
         <div class="section-head">
-          <span class="idx">05</span>
+          <span class="idx">04</span>
           <span class="eyebrow">Contacto</span>
         </div>
         <h2 class="contact__title reveal">Hablemos<span class="italic">.</span></h2>
