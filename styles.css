@@ -517,9 +517,11 @@ body.is-ready .hero__vials .v3 { transform: rotate(6deg); transition-delay: .5s;
   z-index: -9;
   pointer-events: none;
   opacity: 0;
+  mix-blend-mode: screen; /* el fondo negro de la foto deja ver la aurora morada */
   transition: opacity 1.8s ease;
 }
-body.is-ready .dna { opacity: 1; }
+body.is-ready .dna { opacity: .95; }
+@media (max-width: 640px) { body.is-ready .dna { opacity: .55; } }
 
 /* =========================================================
    AVISO DE MAYORÍA DE EDAD

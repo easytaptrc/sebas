@@ -285,29 +285,27 @@
   }));
 
   /* ---------------------------------------------------------
-     ADN animado: dos espirales en espejo, una a cada lado.
-     Gira solo y además se tuerce al hacer scroll.
+     ADN de fondo: la foto del ADN en una sola columna que baja
+     por toda la página y ondula como serpiente.
+     Se dibuja por franjas finas, cada una desplazada a un lado.
      --------------------------------------------------------- */
   const dna = (() => {
     const cv = $("#dna");
     const ctx = cv.getContext("2d");
-    let W = 0, H = 0, dpr = 1, mobile = false, running = false, lastT = 0, acc = 0;
+    const TW = 300, TH = 622; // tamaño de la tira (se repite sin cortes)
+    let tile = null;          // tira repetida dos veces para no tener que partir franjas
+    let W = 0, H = 0, dpr = 1, mobile = false, running = false, lastT = 0, acc = 0, lastW = 0;
 
-    // destellos precalculados (más barato que dibujar sombras en cada cuadro)
-    const sprite = (r, g, b) => {
-      const s = document.createElement("canvas"); s.width = s.height = 64;
-      const c = s.getContext("2d");
-      const gr = c.createRadialGradient(32, 32, 0, 32, 32, 32);
-      gr.addColorStop(0, `rgba(${r},${g},${b},1)`);
-      gr.addColorStop(0.25, `rgba(${r},${g},${b},.55)`);
-      gr.addColorStop(1, `rgba(${r},${g},${b},0)`);
-      c.fillStyle = gr; c.fillRect(0, 0, 64, 64);
-      return s;
+    const img = new Image();
+    img.decoding = "async";
+    img.onload = () => {
+      tile = document.createElement("canvas");
+      tile.width = TW; tile.height = TH * 2;
+      const tc = tile.getContext("2d");
+      tc.drawImage(img, 0, 0); tc.drawImage(img, 0, TH);
+      if (!running) draw(performance.now());
     };
-    const white = sprite(235, 236, 255);
-    const violet = sprite(150, 118, 255);
 
-    let lastW = 0;
     function size() {
       const w = innerWidth, h = innerHeight;
       if (w === lastW && Math.abs(h - H) < 120 && W) return; // ignora la barra del navegador del teléfono
@@ -317,39 +315,28 @@
       W = w; H = h;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function helix(cx, amp, phase, mirror, alphaMul) {
-      const step = mobile ? 15 : 17;
-      const freq = 0.022;
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = "#cfc8ff";
-      for (let y = -step; y < H + step; y += step) {
-        const th = (y * freq + phase) * (mirror ? -1 : 1);
-        const s = Math.sin(th), z = Math.cos(th);
-        const xa = cx + amp * s, xb = cx - amp * s;
-        const da = (z + 1) / 2, db = 1 - da; // profundidad 0..1
-        ctx.globalAlpha = 0.2 * alphaMul;
-        ctx.beginPath(); ctx.moveTo(xa, y); ctx.lineTo(xb, y); ctx.stroke();
-        const ra = 3 + 6 * da, rb = 3 + 6 * db;
-        ctx.globalAlpha = (0.25 + 0.6 * da) * alphaMul;
-        ctx.drawImage(white, xa - ra, y - ra, ra * 2, ra * 2);
-        ctx.globalAlpha = (0.25 + 0.6 * db) * alphaMul;
-        ctx.drawImage(violet, xb - rb, y - rb, rb * 2, rb * 2);
-      }
+      ctx.imageSmoothingEnabled = true;
     }
 
     function draw(t) {
       ctx.clearRect(0, 0, W, H);
-      ctx.globalCompositeOperation = "lighter";
-      const phase = t * 0.00035 + scrollY * 0.0035;
-      const amp = mobile ? Math.min(W * 0.09, 38) : Math.min(W * 0.055, 80);
-      const off = mobile ? W * 0.07 : W * 0.09;
-      const am = mobile ? 0.55 : 0.8;
-      helix(off, amp, phase, false, am);
-      helix(W - off, amp, phase, true, am); // espejo
-      ctx.globalCompositeOperation = "source-over";
-      ctx.globalAlpha = 1;
+      if (!tile) return;
+      const dw = mobile ? Math.min(W * 0.52, 230) : clamp(W * 0.19, 220, 320); // ancho en pantalla
+      const s = dw / TW;
+      const th = TH * s;                          // alto de una vuelta en pantalla
+      const cx = mobile ? W * 0.74 : W * 0.79;    // del lado derecho, como antes
+      const amp = mobile ? 26 : 70;               // cuánto ondula a los lados
+      const wave = H * 1.35;                      // largo de cada curva de la serpiente
+      const flow = t * 0.018;                     // baja despacio por sí sola
+      const sy = scrollY * 0.55;                  // acompaña al scroll (un poco más lento: profundidad)
+      const band = mobile ? 3 : 2;
+      for (let y = 0; y < H; y += band) {
+        const docY = y + sy;
+        const off = amp * Math.sin((docY / wave) * Math.PI * 2 + t * 0.00025)
+                  + amp * 0.35 * Math.sin((docY / wave) * Math.PI * 5.3 - t * 0.0004);
+        let v = ((docY - flow) / s) % TH; if (v < 0) v += TH;
+        ctx.drawImage(tile, 0, v, TW, band / s + 0.5, cx - dw / 2 + off, y, dw, band + 0.5);
+      }
     }
 
     function frame(t) {
@@ -366,6 +353,7 @@
     return {
       start() {
         size();
+        if (!img.src) img.src = "assets/web/adn-tira.webp";
         if (reduced) { draw(0); addEventListener("scroll", () => draw(0), { passive: true }); return; }
         if (running) return;
         running = true; lastT = performance.now();
