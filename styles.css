@@ -509,7 +509,8 @@ body.is-ready .hero__vials .v3 { transform: rotate(6deg); transition-delay: .5s;
 /* =========================================================
    ADN ANIMADO (lienzo fijo detrás del contenido)
    ========================================================= */
-.dna {
+/* Computadora: ADN dibujado en vivo (acompaña al scroll) */
+.dna-canvas {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -520,8 +521,45 @@ body.is-ready .hero__vials .v3 { transform: rotate(6deg); transition-delay: .5s;
   mix-blend-mode: screen; /* el fondo negro de la foto deja ver la aurora morada */
   transition: opacity 1.8s ease;
 }
+body.is-ready .dna-canvas { opacity: .95; }
+
+/* Celular: la misma serpiente como imagen que el teléfono mueve por hardware (sin lag) */
+.dna {
+  display: none;
+  /* ancho de la imagen y alto de una repetición (la imagen mide 492 x 1244) */
+  --dw: clamp(360px, 30vw, 500px);
+  --th: calc(var(--dw) * 1244 / 492);
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: calc(79% - var(--dw) / 2);
+  width: var(--dw);
+  overflow: hidden;
+  z-index: -9;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.8s ease;
+}
+/* 4 repeticiones apiladas; se desplaza exactamente una (25 %) y vuelve a empezar sin corte */
+.dna__strip {
+  position: absolute;
+  left: 0;
+  top: calc(var(--th) * -1);
+  width: 100%;
+  height: calc(var(--th) * 4);
+  background-repeat: repeat-y;
+  background-size: 100% auto;
+  will-change: transform;
+  animation: dnaFlow 60s linear infinite;
+}
 body.is-ready .dna { opacity: .95; }
-@media (max-width: 640px) { body.is-ready .dna { opacity: .55; } }
+body.is-ready .dna__strip { background-image: url("assets/web/adn-serpiente.webp"); } /* se descarga después de entrar */
+@keyframes dnaFlow { to { transform: translate3d(0, 25%, 0); } }
+@media (max-width: 640px) {
+  .dna-canvas { display: none; }
+  .dna { display: block; --dw: clamp(260px, 84vw, 340px); left: calc(74% - var(--dw) / 2); }
+  body.is-ready .dna { opacity: .55; }
+}
 
 /* =========================================================
    AVISO DE MAYORÍA DE EDAD

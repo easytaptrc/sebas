@@ -285,16 +285,17 @@
   }));
 
   /* ---------------------------------------------------------
-     ADN de fondo: la foto del ADN en una sola columna que baja
-     por toda la página y ondula como serpiente.
-     Se dibuja por franjas finas, cada una desplazada a un lado.
+     ADN de fondo en COMPUTADORA: la foto del ADN en una sola columna
+     que baja por la página y ondula como serpiente, dibujada en vivo.
+     En el CELULAR no se usa: ahí es una imagen animada por hardware
+     (.dna en styles.css) para que no haya lag.
      --------------------------------------------------------- */
+  const desktopMQ = matchMedia("(min-width: 641px)");
   const dna = (() => {
     const cv = $("#dna");
     const ctx = cv.getContext("2d");
     const TW = 300, TH = 622; // tamaño de la tira (se repite sin cortes)
-    let tile = null;          // tira repetida dos veces para no tener que partir franjas
-    let W = 0, H = 0, dpr = 1, mobile = false, running = false, lastT = 0, acc = 0, lastW = 0;
+    let tile = null, W = 0, H = 0, dpr = 1, running = false, lastW = 0;
 
     const img = new Image();
     img.decoding = "async";
@@ -303,33 +304,29 @@
       tile.width = TW; tile.height = TH * 2;
       const tc = tile.getContext("2d");
       tc.drawImage(img, 0, 0); tc.drawImage(img, 0, TH);
-      if (!running) draw(performance.now());
     };
 
     function size() {
       const w = innerWidth, h = innerHeight;
-      if (w === lastW && Math.abs(h - H) < 120 && W) return; // ignora la barra del navegador del teléfono
+      if (w === lastW && Math.abs(h - H) < 120 && W) return;
       lastW = w;
-      mobile = w < 640;
-      dpr = Math.min(devicePixelRatio || 1, mobile ? 1.5 : 1.75);
+      dpr = Math.min(devicePixelRatio || 1, 1.75);
       W = w; H = h;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.imageSmoothingEnabled = true;
     }
 
     function draw(t) {
       ctx.clearRect(0, 0, W, H);
       if (!tile) return;
-      const dw = mobile ? Math.min(W * 0.52, 230) : clamp(W * 0.19, 220, 320); // ancho en pantalla
+      const dw = clamp(W * 0.19, 220, 320);
       const s = dw / TW;
-      const th = TH * s;                          // alto de una vuelta en pantalla
-      const cx = mobile ? W * 0.74 : W * 0.79;    // del lado derecho, como antes
-      const amp = mobile ? 26 : 70;               // cuánto ondula a los lados
-      const wave = H * 1.35;                      // largo de cada curva de la serpiente
-      const flow = t * 0.018;                     // baja despacio por sí sola
-      const sy = scrollY * 0.55;                  // acompaña al scroll (un poco más lento: profundidad)
-      const band = mobile ? 3 : 2;
+      const cx = W * 0.79;
+      const amp = 70;
+      const wave = H * 1.35;
+      const flow = t * 0.018;
+      const sy = scrollY * 0.55;
+      const band = 2;
       for (let y = 0; y < H; y += band) {
         const docY = y + sy;
         const off = amp * Math.sin((docY / wave) * Math.PI * 2 + t * 0.00025)
@@ -342,23 +339,22 @@
     function frame(t) {
       if (!running) return;
       requestAnimationFrame(frame);
-      if (document.hidden) return;
-      const dt = t - lastT; lastT = t; acc += dt;
-      if (mobile && acc < 32) return; // ~30 cuadros por segundo en el teléfono
-      acc = 0;
-      draw(t);
+      if (!document.hidden) draw(t);
     }
+    function start() {
+      if (!desktopMQ.matches || !document.body.classList.contains("is-ready")) return;
+      size();
+      if (!img.src) img.src = "assets/web/adn-tira.webp";
+      if (reduced) { draw(0); return; }
+      if (running) return;
+      running = true;
+      requestAnimationFrame(frame);
+    }
+    function stop() { running = false; if (W) ctx.clearRect(0, 0, W, H); }
 
-    addEventListener("resize", () => { if (!W) return; size(); if (!running) draw(0); });
-    return {
-      start() {
-        size();
-        if (!img.src) img.src = "assets/web/adn-tira.webp";
-        if (reduced) { draw(0); addEventListener("scroll", () => draw(0), { passive: true }); return; }
-        if (running) return;
-        running = true; lastT = performance.now();
-        requestAnimationFrame(frame);
-      },
-    };
+    addEventListener("resize", () => { if (W && desktopMQ.matches) size(); });
+    if (reduced) addEventListener("scroll", () => { if (desktopMQ.matches && W) draw(0); }, { passive: true });
+    desktopMQ.addEventListener("change", () => (desktopMQ.matches ? start() : stop()));
+    return { start };
   })();
 })();
