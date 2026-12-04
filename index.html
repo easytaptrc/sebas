@@ -10,14 +10,14 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,300..700;1,100..125,300..700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 
-  <link rel="preload" as="image" href="assets/web/logo-mark.png">
-  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="preload" as="image" href="assets/web/logo-mark.webp">
+  <link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body class="is-loading">
 
-  <!-- ============ FONDO AURORA (animado) ============ -->
+  <!-- ============ FONDO: aurora + ADN animado ============ -->
   <div class="aurora" aria-hidden="true">
     <div class="aurora__layer aurora__layer--violet" id="auroraViolet">
       <i class="blob blob--v1"></i><i class="blob blob--v2"></i><i class="blob blob--v3"></i><i class="blob blob--v4"></i>
@@ -27,14 +27,15 @@
     </div>
     <div class="aurora__grain"></div>
   </div>
+  <canvas class="dna" id="dna" aria-hidden="true"></canvas>
 
   <!-- ============ LOADER ============ -->
   <div class="loader" id="loader" aria-hidden="true">
     <div class="loader__inner">
       <div class="loader__logo">
-        <img class="loader__mark loader__mark--base" src="assets/web/logo-mark.png" alt="">
-        <img class="loader__mark loader__mark--fill" src="assets/web/logo-mark.png" alt="">
-        <img class="loader__tag" src="assets/web/logo-tag.png" alt="">
+        <img class="loader__mark loader__mark--base" src="assets/web/logo-mark.webp" alt="">
+        <img class="loader__mark loader__mark--fill" src="assets/web/logo-mark.webp" alt="">
+        <img class="loader__tag" src="assets/web/logo-tag.webp" alt="">
       </div>
       <div class="loader__bar"><span id="loaderBar"></span></div>
       <div class="loader__meta">
@@ -43,30 +44,42 @@
       </div>
     </div>
     <div class="loader__foot">
-      <span>Torreón, Coahuila</span>
       <span>© 2026</span>
+    </div>
+  </div>
+
+  <!-- ============ AVISO DE MAYORÍA DE EDAD ============ -->
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" aria-describedby="gateText" hidden>
+    <div class="gate__box">
+      <img class="gate__logo" src="assets/web/logo-mark.webp" alt="GNXYZ">
+      <span class="gate__badge">+18</span>
+      <h2 class="gate__title" id="gateTitle">Sólo mayores de edad</h2>
+      <p class="gate__text" id="gateText">Este sitio es exclusivo para personas mayores de 18 años. Los productos son para uso de investigación.</p>
+      <p class="gate__small">Al entrar confirmas que eres mayor de edad y que aceptas los <a href="politicas.html#terminos">Términos de uso</a> y el <a href="politicas.html#privacidad">Aviso de privacidad</a>.</p>
+      <div class="gate__actions">
+        <button class="btn btn--light" id="gateYes" type="button">Soy mayor de 18 · Entrar</button>
+        <a class="btn btn--ghost" href="https://www.google.com" rel="noopener">Salir</a>
+      </div>
     </div>
   </div>
 
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
     <a href="#inicio" class="nav__brand" aria-label="GNXYZ inicio">
-      <img src="assets/web/logo-mark.png" alt="GNXYZ">
+      <img src="assets/web/logo-mark.webp" alt="GNXYZ" width="140" height="25">
     </a>
     <nav class="nav__links" aria-label="Principal">
-      <a href="#producto">Producto</a>
-      <a href="#lineas">Líneas</a>
       <a href="#catalogo">Catálogo</a>
+      <a href="#nosotros">Nosotros</a>
       <a href="#contacto">Contacto</a>
     </nav>
-    <a class="nav__cta" href="https://wa.me/528712205298" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="nav__cta" href="https://wa.me/528712267466" target="_blank" rel="noopener">WhatsApp</a>
     <button class="nav__burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
   </header>
 
   <div class="menu" id="menu">
-    <a href="#producto">Producto</a>
-    <a href="#lineas">Líneas</a>
     <a href="#catalogo">Catálogo</a>
+    <a href="#nosotros">Nosotros</a>
     <a href="#contacto">Contacto</a>
   </div>
 
@@ -74,12 +87,6 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="inicio">
-      <div class="hero__fade">
-        <div class="hero__bg">
-          <img src="assets/web/adn-bn.webp" alt="">
-        </div>
-      </div>
-
       <div class="hero__content wrap">
         <p class="eyebrow hero__eyebrow"><span class="dot"></span>Grado investigación · Pureza ≥99%</p>
         <h1 class="hero__title">
@@ -89,10 +96,30 @@
         <div class="hero__row">
           <p class="hero__lead">Fórmulas liofilizadas, validadas por lote mediante HPLC y EM.</p>
           <div class="hero__actions">
-            <a href="#catalogo" class="btn btn--light">Ver catálogo</a>
+            <a href="#nosotros" class="btn btn--light">Nosotros</a>
             <a href="#contacto" class="btn btn--ghost">Contacto</a>
           </div>
         </div>
+
+        <!-- Líneas en horizontal: al tocar una, filtra el catálogo -->
+        <ul class="strip" id="strip" aria-label="Líneas">
+          <li><button type="button" class="strip__item" data-filter="gh">
+            <span class="strip__top"><span class="strip__name">HGH</span><span class="strip__count">05</span></span>
+            <span class="strip__desc">Recuperación y composición corporal.</span>
+          </button></li>
+          <li><button type="button" class="strip__item" data-filter="glp">
+            <span class="strip__top"><span class="strip__name">GLP</span><span class="strip__count">03</span></span>
+            <span class="strip__desc">Control de peso y salud cardiometabólica.</span>
+          </button></li>
+          <li><button type="button" class="strip__item" data-filter="metabolico">
+            <span class="strip__top"><span class="strip__name">Metabólico</span><span class="strip__count">04</span></span>
+            <span class="strip__desc">Energía celular y función mitocondrial.</span>
+          </button></li>
+          <li><button type="button" class="strip__item" data-filter="health">
+            <span class="strip__top"><span class="strip__name">Health</span><span class="strip__count">06</span></span>
+            <span class="strip__desc">Reparación tisular y bienestar dérmico.</span>
+          </button></li>
+        </ul>
       </div>
 
       <div class="hero__vials" aria-hidden="true">
@@ -109,72 +136,18 @@
       </div>
     </section>
 
-    <!-- ============ PRODUCTO ============ -->
-    <section class="intro" id="producto">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="idx">01</span>
-          <span class="eyebrow">El producto</span>
-          <dl class="stats reveal">
-            <div><dt>≥99%</dt><dd>Pureza verificada</dd></div>
-            <div><dt>HPLC</dt><dd>Análisis por lote</dd></div>
-            <div><dt>18</dt><dd>Fórmulas</dd></div>
-            <div class="hide-sm"><dt>1 día</dt><dd>Envío, día laborable</dd></div>
-          </dl>
-        </div>
-
-        <p class="statement" data-words>
-          Ciencia aplicada al rendimiento. Cada lote se sintetiza y se valida mediante HPLC y EM.
-        </p>
-      </div>
-    </section>
-
-    <!-- ============ LÍNEAS ============ -->
-    <section class="lines" id="lineas">
-      <div class="wrap">
-        <h2 class="sr-only">Líneas</h2>
-        <ul class="lines__list" id="linesList">
-          <li class="line-row reveal" data-filter="gh" data-img="assets/web/adn-bn.webp">
-            <span class="line-row__n">01</span>
-            <span class="line-row__name">Liberación de GH</span>
-            <span class="line-row__desc">Recuperación y composición corporal.</span>
-            <span class="line-row__count">05</span>
-          </li>
-          <li class="line-row reveal" data-filter="glp" data-img="assets/web/glp-portada-bn.webp">
-            <span class="line-row__n">02</span>
-            <span class="line-row__name">GLP</span>
-            <span class="line-row__desc">Control de peso y salud cardiometabólica.</span>
-            <span class="line-row__count">03</span>
-          </li>
-          <li class="line-row reveal" data-filter="metabolico" data-img="assets/web/metabolismo-portada-bn.webp">
-            <span class="line-row__n">03</span>
-            <span class="line-row__name">Metabólico</span>
-            <span class="line-row__desc">Energía celular y función mitocondrial.</span>
-            <span class="line-row__count">04</span>
-          </li>
-          <li class="line-row reveal" data-filter="health" data-img="assets/web/health-portada-bn.webp">
-            <span class="line-row__n">04</span>
-            <span class="line-row__name">Health</span>
-            <span class="line-row__desc">Reparación tisular y bienestar dérmico.</span>
-            <span class="line-row__count">06</span>
-          </li>
-        </ul>
-      </div>
-      <div class="lines__preview" id="linesPreview" aria-hidden="true"><img alt=""></div>
-    </section>
-
     <!-- ============ CATÁLOGO ============ -->
     <section class="catalog" id="catalogo">
       <div class="wrap">
         <div class="section-head">
-          <span class="idx">02</span>
+          <span class="idx">01</span>
           <span class="eyebrow">Catálogo</span>
         </div>
         <div class="catalog__head">
           <h2 class="title reveal">Productos.</h2>
           <div class="filters reveal" id="filters" role="tablist">
             <button class="is-active" data-filter="all">Todos <sup>18</sup></button>
-            <button data-filter="gh">GH <sup>05</sup></button>
+            <button data-filter="gh">HGH <sup>05</sup></button>
             <button data-filter="glp">GLP <sup>03</sup></button>
             <button data-filter="metabolico">Metabólico <sup>04</sup></button>
             <button data-filter="health">Health <sup>06</sup></button>
@@ -182,6 +155,20 @@
         </div>
 
         <div class="grid" id="grid"><!-- generado por main.js --></div>
+      </div>
+    </section>
+
+    <!-- ============ NOSOTROS ============ -->
+    <section class="about" id="nosotros">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="idx">02</span>
+          <span class="eyebrow">Nosotros</span>
+        </div>
+        <h2 class="about__brand reveal"><img src="assets/web/logo-mark.webp" alt="GNXYZ" width="800" height="145" loading="lazy"></h2>
+        <p class="statement" data-words>
+          Somos una empresa comprometida con la calidad y autenticidad en cada producto que lleva impreso nuestro nombre. Tu salud y bienestar es nuestra prioridad.
+        </p>
       </div>
     </section>
 
@@ -229,16 +216,11 @@
         <div class="contact__grid">
           <div class="reveal">
             <span class="label">WhatsApp</span>
-            <a href="https://wa.me/528712205298" target="_blank" rel="noopener" class="big-link">871 220 5298</a>
             <a href="https://wa.me/528712267466" target="_blank" rel="noopener" class="big-link">871 226 7466</a>
           </div>
           <div class="reveal">
             <span class="label">Correo</span>
             <a href="mailto:webgenexyz@gmail.com" class="big-link">webgenexyz@gmail.com</a>
-          </div>
-          <div class="reveal">
-            <span class="label">Ubicación</span>
-            <span class="big-link">Torreón, Coahuila</span>
           </div>
           <div class="reveal">
             <span class="label">Redes</span>
@@ -252,15 +234,16 @@
 
   <footer class="footer">
     <div class="wrap footer__inner">
-      <img src="assets/web/logo.png" alt="GNXYZ Elite Bodies" class="footer__logo" loading="lazy">
-      <p class="footer__legal">Productos para uso exclusivo de investigación. No destinados a diagnosticar, tratar o prevenir enfermedades.</p>
+      <img src="assets/web/logo.webp" alt="GNXYZ Elite Bodies" class="footer__logo" loading="lazy" width="840" height="197">
+      <p class="footer__legal">Productos para uso exclusivo de investigación. No destinados a diagnosticar, tratar o prevenir enfermedades. Sitio sólo para mayores de 18 años.</p>
       <div class="footer__bottom">
         <span>© 2026 GNXYZ — Derechos reservados</span>
+        <a href="politicas.html">Términos y privacidad</a>
         <a href="#inicio" class="to-top">Volver arriba ↑</a>
       </div>
     </div>
   </footer>
 
-  <script src="main.js?v=9"></script>
+  <script src="main.js?v=18"></script>
 </body>
 </html>
