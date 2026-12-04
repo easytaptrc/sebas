@@ -173,6 +173,7 @@
      Scroll: nav, palabras, fondo aurora, parallax de viales
      --------------------------------------------------------- */
   const heroVials = $(".hero__vials");
+  const scrollCue = $("#scrollCue");
   const auroraViolet = $("#auroraViolet");
   const auroraMono = $("#auroraMono");
 
@@ -187,6 +188,7 @@
     const vh = window.innerHeight;
 
     nav.classList.toggle("is-scrolled", y > 40);
+    scrollCue.classList.toggle("is-gone", y > 60);
     nav.classList.toggle("is-hidden", y > lastY && y > vh * 0.8 && !menu.classList.contains("is-open"));
     lastY = y;
 
