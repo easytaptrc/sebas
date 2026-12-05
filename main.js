@@ -174,6 +174,7 @@
      --------------------------------------------------------- */
   const heroVials = $(".hero__vials");
   const scrollCue = $("#scrollCue");
+  const strip = $("#strip");
   const auroraViolet = $("#auroraViolet");
   const auroraMono = $("#auroraMono");
 
@@ -188,7 +189,10 @@
     const vh = window.innerHeight;
 
     nav.classList.toggle("is-scrolled", y > 40);
-    scrollCue.classList.toggle("is-gone", y > 60);
+    // se oculta al bajar, o si quedaría encima de los recuadros de líneas
+    const cr = scrollCue.getBoundingClientRect(), sr = strip.getBoundingClientRect();
+    const tapa = cr.width > 0 && cr.bottom > sr.top && cr.top < sr.bottom + 24;
+    scrollCue.classList.toggle("is-gone", y > 60 || tapa);
     nav.classList.toggle("is-hidden", y > lastY && y > vh * 0.8 && !menu.classList.contains("is-open"));
     lastY = y;
 
@@ -268,9 +272,18 @@
   /* ---------------------------------------------------------
      Filtros y franja de líneas de la portada
      --------------------------------------------------------- */
-  const filterBtns = $$("#filters button");
+  // Los recuadros de líneas son los filtros: tocar uno filtra, tocarlo otra vez muestra todos.
+  const stripBtns = $$(".strip__item");
+  const showAll = $("#showAll");
+  let current = "all";
   function applyFilter(key) {
-    filterBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.filter === key));
+    current = key;
+    stripBtns.forEach((b) => {
+      const on = b.dataset.filter === key;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    showAll.hidden = key === "all";
     cards.forEach((c) => {
       const show = key === "all" || c.dataset.line === key;
       c.classList.toggle("is-hidden", !show);
@@ -280,11 +293,15 @@
     setDirs();
     requestAnimationFrame(() => cards.forEach((c) => { if (!c.classList.contains("is-hidden")) cardIO.observe(c); }));
   }
-  filterBtns.forEach((b) => b.addEventListener("click", () => applyFilter(b.dataset.filter)));
-  $$(".strip__item").forEach((b) => b.addEventListener("click", () => {
-    applyFilter(b.dataset.filter);
-    $("#catalogo").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
-  }));
+  stripBtns.forEach((b) => {
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", () => {
+      applyFilter(current === b.dataset.filter ? "all" : b.dataset.filter);
+      // deja "Productos" y los recuadros arriba, con los productos justo debajo
+      $("#productos").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+    });
+  });
+  showAll.addEventListener("click", () => applyFilter("all"));
 
   /* ---------------------------------------------------------
      ADN de fondo en COMPUTADORA: la foto del ADN en una sola columna

@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,300..700;1,100..125,300..700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 
   <link rel="preload" as="image" href="assets/web/logo-mark.webp">
-  <link rel="stylesheet" href="styles.css?v=24">
+  <link rel="stylesheet" href="styles.css?v=25">
 </head>
 <body class="is-loading">
 
@@ -70,7 +70,7 @@
       <img src="assets/web/logo-mark.webp" alt="GNXYZ" width="140" height="25">
     </a>
     <nav class="nav__links" aria-label="Principal">
-      <a href="#catalogo">Catálogo</a>
+      <a href="#productos">Catálogo</a>
       <a href="#nosotros">Nosotros</a>
       <a href="#contacto">Contacto</a>
     </nav>
@@ -79,7 +79,7 @@
   </header>
 
   <div class="menu" id="menu">
-    <a href="#catalogo">Catálogo</a>
+    <a href="#productos">Catálogo</a>
     <a href="#nosotros">Nosotros</a>
     <a href="#contacto">Contacto</a>
   </div>
@@ -94,15 +94,17 @@
           <span class="line"><span>Eleva tu</span></span>
           <span class="line"><span class="italic">estándar.</span></span>
         </h1>
-        <div class="hero__row">
-          <p class="hero__lead">Fórmulas liofilizadas, validadas por lote mediante HPLC y EM.</p>
-          <div class="hero__actions">
-            <a href="#nosotros" class="btn btn--light">Nosotros</a>
-            <a href="#contacto" class="btn btn--ghost">Contacto</a>
-          </div>
+        <p class="hero__lead">Fórmulas liofilizadas, validadas por lote mediante HPLC y EM.</p>
+        <div class="hero__actions">
+          <a href="#nosotros" class="btn btn--light">Nosotros</a>
+          <a href="#contacto" class="btn btn--ghost">Contacto</a>
         </div>
 
-        <!-- Líneas en horizontal: al tocar una, filtra el catálogo -->
+        <!-- Productos: las líneas en recuadros filtran el catálogo (tocar otra vez = ver todos) -->
+        <div class="products-head" id="productos">
+          <h2 class="title products-head__title">Productos.</h2>
+          <button type="button" class="products-head__all" id="showAll" hidden>Ver todos ×</button>
+        </div>
         <ul class="strip" id="strip" aria-label="Líneas">
           <li><button type="button" class="strip__item" data-filter="gh">
             <span class="strip__top"><span class="strip__name">HGH</span><span class="strip__count">05</span></span>
@@ -132,22 +134,11 @@
     </section>
 
     <!-- indicador flotante de scroll (abajo a la derecha; se oculta al bajar) -->
-    <a href="#catalogo" class="scroll-cue" id="scrollCue" aria-label="Bajar al catálogo">Scroll<i></i></a>
+    <a href="#productos" class="scroll-cue" id="scrollCue" aria-label="Bajar al catálogo">Scroll<i></i></a>
 
     <!-- ============ CATÁLOGO ============ -->
     <section class="catalog" id="catalogo">
       <div class="wrap">
-        <div class="catalog__head">
-          <h2 class="title reveal">Productos.</h2>
-          <div class="filters reveal" id="filters" role="tablist">
-            <button class="is-active" data-filter="all">Todos <sup>18</sup></button>
-            <button data-filter="gh">HGH <sup>05</sup></button>
-            <button data-filter="glp">GLP <sup>03</sup></button>
-            <button data-filter="metabolico">Metabólico <sup>04</sup></button>
-            <button data-filter="health">Health <sup>06</sup></button>
-          </div>
-        </div>
-
         <div class="grid" id="grid"><!-- generado por main.js --></div>
       </div>
     </section>
@@ -238,6 +229,6 @@
     </div>
   </footer>
 
-  <script src="main.js?v=22"></script>
+  <script src="main.js?v=23"></script>
 </body>
 </html>
