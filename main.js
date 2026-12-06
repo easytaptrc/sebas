@@ -7,7 +7,6 @@
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const canHover = matchMedia("(hover: hover)").matches;
   const WA = "528712267466";
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
@@ -37,17 +36,16 @@
   ];
 
   const grid = $("#grid");
-  grid.innerHTML = PRODUCTS.map((p) => {
+  grid.innerHTML = PRODUCTS.map((p, i) => {
     const msg = encodeURIComponent(`Hola, me interesa ${p.name}.`);
     const src = `assets/web/${p.img}.webp`;
     return `
-      <article class="card" data-line="${p.line}">
+      <article class="card" data-line="${p.line}" style="--i:${i}">
         <div class="card__media">
           <span class="card__tag">${LINES[p.line]}</span>
-          <div class="card__vial"><div class="card__shake">
+          <div class="card__vial">
             <img src="${src}" alt="${p.name}" loading="lazy" decoding="async" width="420" height="700">
-            <img class="card__powder" src="${src}" alt="" aria-hidden="true" loading="lazy" decoding="async" width="420" height="700">
-          </div></div>
+          </div>
         </div>
         <div class="card__body">
           <div>
@@ -224,49 +222,27 @@
   $$(".reveal").forEach((el) => io.observe(el));
 
   /* ---------------------------------------------------------
-     Tarjetas: el vial entra de lado y luego se agita (el polvo se mueve)
+     Tarjetas: el vial sólo aparece (sin tambaleo).
+     El fondo de ondas se anima sólo mientras la tarjeta está en pantalla.
      --------------------------------------------------------- */
   const cards = $$(".card");
-  function setDirs() {
-    const mid = grid.getBoundingClientRect().left + grid.clientWidth / 2;
-    cards.forEach((c) => {
-      if (c.classList.contains("is-hidden")) return;
-      const r = c.getBoundingClientRect();
-      c.dataset.dir = r.left + r.width / 2 < mid ? "l" : "r";
-    });
-  }
-  function shake(card, delayMs) {
-    card.style.setProperty("--sd", `${delayMs}ms`);
-    card.classList.remove("is-shaking");
-    void card.offsetWidth; // reinicia la animación
-    card.classList.add("is-shaking");
-  }
   const cardIO = new IntersectionObserver((entries) => {
     const visible = entries.filter((e) => e.isIntersecting)
       .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left);
     visible.forEach((e, i) => {
       const d = i * 90;
-      $(".card__vial", e.target).style.transitionDelay = `${d}ms`;
-      $(".card__body", e.target).style.transitionDelay = `${d + 250}ms`;
+      $(".card__vial", e.target).style.transitionDelay = d + "ms";
+      $(".card__body", e.target).style.transitionDelay = (d + 200) + "ms";
       e.target.classList.add("is-in");
-      shake(e.target, d + 700);
       cardIO.unobserve(e.target);
     });
   }, { threshold: 0.3 });
-  setDirs();
   cards.forEach((c) => cardIO.observe(c));
-  let rT;
-  addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(setDirs, 150); });
-
-  // en computadora, al pasar el mouse se vuelve a agitar
-  if (canHover && !reduced) {
-    cards.forEach((c) => c.addEventListener("mouseenter", () => {
-      if (c.classList.contains("is-in") && !c.dataset.busy) {
-        c.dataset.busy = "1";
-        shake(c, 0);
-        setTimeout(() => { delete c.dataset.busy; }, 1600);
-      }
-    }));
+  if (!reduced) {
+    const liveIO = new IntersectionObserver((entries) => {
+      entries.forEach((e) => e.target.classList.toggle("is-live", e.isIntersecting));
+    });
+    cards.forEach((c) => liveIO.observe(c));
   }
 
   /* ---------------------------------------------------------
@@ -287,10 +263,9 @@
     cards.forEach((c) => {
       const show = key === "all" || c.dataset.line === key;
       c.classList.toggle("is-hidden", !show);
-      c.classList.remove("is-in", "is-shaking");
+      c.classList.remove("is-in");
       cardIO.unobserve(c);
     });
-    setDirs();
     requestAnimationFrame(() => cards.forEach((c) => { if (!c.classList.contains("is-hidden")) cardIO.observe(c); }));
   }
   stripBtns.forEach((b) => {
