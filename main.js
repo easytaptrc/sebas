@@ -396,6 +396,22 @@
     cards.forEach((c) => liveIO.observe(c));
   }
 
+  // Lado de cada tarjeta en la cuadrícula: al dar vuelta, el vial pequeño va
+  // abajo a la derecha en las de la derecha y abajo a la izquierda en las de la izquierda.
+  const gridEl = $("#grid");
+  function setSides() {
+    const g = gridEl.getBoundingClientRect();
+    const mid = g.left + g.width / 2;
+    cards.forEach((c) => {
+      if (c.classList.contains("is-hidden")) return;
+      const r = c.getBoundingClientRect();
+      c.dataset.side = r.left + r.width / 2 < mid ? "l" : "r";
+    });
+  }
+  setSides();
+  let sideT;
+  addEventListener("resize", () => { clearTimeout(sideT); sideT = setTimeout(setSides, 150); });
+
   /* ---------------------------------------------------------
      Filtros y franja de líneas de la portada
      --------------------------------------------------------- */
@@ -417,6 +433,7 @@
       c.classList.remove("is-in");
       cardIO.unobserve(c);
     });
+    setSides();
     requestAnimationFrame(() => cards.forEach((c) => { if (!c.classList.contains("is-hidden")) cardIO.observe(c); }));
   }
   stripBtns.forEach((b) => {
