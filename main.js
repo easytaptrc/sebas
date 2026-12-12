@@ -4,6 +4,9 @@
 (() => {
   "use strict";
 
+  // Si alguien mete el sitio dentro de otra página (iframe) para engañar, no se muestra.
+  if (window.top !== window.self) { document.documentElement.style.display = "none"; return; }
+
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -11,61 +14,206 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
   /* ---------------------------------------------------------
-     Catálogo
+     Catálogo: las tarjetas ya vienen en el HTML (las escribe
+     _no-subir/web/prerender.js). Aquí: giro con información y carrito.
      --------------------------------------------------------- */
-  const LINES = { gh: "HGH", glp: "GLP", metabolico: "Metabólico", health: "Health" };
-  const PRODUCTS = [
-    { name: "Somatropin",   sub: "Human Growth Hormone",              line: "gh",         img: "somatropin" },
-    { name: "HGH Frag",     sub: "HGH Frag 176-191",                  line: "gh",         img: "hgh-frag" },
-    { name: "Ipamorelin",   sub: "Polvo liofilizado",                 line: "gh",         img: "ipamorelin" },
-    { name: "Tesamorelin",  sub: "GHRH (1-44)",                       line: "gh",         img: "tesamorelin" },
-    { name: "IGF-1",        sub: "Insulin-like Growth Factor 1",      line: "gh",         img: "igf1" },
-    { name: "Retatrutide",  sub: "GLP-1 · GIP · Glucagón",            line: "glp",        img: "reta" },
-    { name: "Tirzepatide",  sub: "GIP · GLP-1",                       line: "glp",        img: "tirzepatide" },
-    { name: "Semaglutide",  sub: "GLP-1",                             line: "glp",        img: "semaglutide" },
-    { name: "MOTS-C",       sub: "Polvo liofilizado",                 line: "metabolico", img: "mots-c" },
-    { name: "NAD+",         sub: "Nicotinamide Adenine Dinucleotide", line: "metabolico", img: "nad" },
-    { name: "HCG 5000 UI",  sub: "Human Chorionic Gonadotropin",      line: "metabolico", img: "hcg" },
-    { name: "SS-31",        sub: "Elamipretide 5 mg",                 line: "metabolico", img: "ss31" },
-    { name: "BPC 157",      sub: "Pentadecapéptido · 15 aminoácidos", line: "health",     img: "bpc-157" },
-    { name: "TB 500",       sub: "Thymosin Beta-4",                   line: "health",     img: "tb-500" },
-    { name: "BPC 157 + TB 500", sub: "Pentadecapéptido · Thymosin Beta-4", line: "health", img: "bpc-tb" },
-    { name: "GHK-Cu",       sub: "Copper Glycyl-Histidyl-Lysine",     line: "health",     img: "ghk-cu" },
-    { name: "GLOW",         sub: "GHK-Cu · TB 500 · BPC 157",         line: "health",     img: "glow" },
-    { name: "KLOW",         sub: "GHK-Cu · TB 500 · BPC 157 · KPV",   line: "health",     img: "klow" },
-  ];
+  const hoverMQ = matchMedia("(hover: hover) and (pointer: fine)");
 
-  const grid = $("#grid");
-  grid.innerHTML = PRODUCTS.map((p, i) => {
-    const msg = encodeURIComponent(`Hola, me interesa ${p.name}.`);
-    const src = `assets/web/${p.img}.webp`;
-    return `
-      <article class="card" data-line="${p.line}" style="--i:${i}">
-        <div class="card__media">
-          <span class="card__tag">${LINES[p.line]}</span>
-          <div class="card__vial">
-            <img src="${src}" alt="${p.name}" loading="lazy" decoding="async" width="420" height="700">
-          </div>
-        </div>
-        <div class="card__body">
-          <div>
-            <h3 class="card__name">${p.name}</h3>
-            <p class="card__sub">${p.sub}</p>
-          </div>
-          <a class="card__cta" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener" aria-label="Pedir ${p.name} por WhatsApp"><span>Pedir<span class="only-sm">&nbsp;por WhatsApp</span></span><span class="arr">→</span></a>
-        </div>
-      </article>`;
-  }).join("");
+  // Girar la tarjeta: en computadora al pasar el mouse (CSS); en celular al tocar el vial.
+  $$(".card__media").forEach((m) => {
+    const card = m.closest(".card");
+    const toggle = () => {
+      const on = !card.classList.contains("is-flipped");
+      card.classList.toggle("is-flipped", on);
+      m.setAttribute("aria-pressed", on ? "true" : "false");
+    };
+    m.addEventListener("click", () => { if (!hoverMQ.matches) toggle(); });
+    m.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+    });
+  });
+
+  // Carrito: se guarda sólo en este navegador; el pedido se envía por WhatsApp.
+  const CART_KEY = "gnxyz-carrito";
+  const known = new Map($$(".card").map((c) => [c.dataset.id, c.dataset.name]));
+  let cart = [];
+  try { cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]"); } catch (e) { cart = []; }
+  cart = Array.isArray(cart)
+    ? cart.filter((it) => it && known.has(it.id)).map((it) => ({ id: it.id, qty: clamp(Math.floor(+it.qty) || 1, 1, 99) }))
+    : [];
+  try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) { /* modo privado */ }
+
+  const cartEl = $("#cart"), cartList = $("#cartList"), cartEmpty = $("#cartEmpty"), cartFoot = $("#cartFoot");
+  const cartCount = $("#cartCount"), cartBtn = $("#cartBtn"), cartSend = $("#cartSend");
+  const save = () => { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) { /* modo privado */ } };
+  const cartMessage = () => "Hola, quiero hacer este pedido:\n" + cart.map((it) => `• ${it.qty} × ${known.get(it.id)}`).join("\n");
+
+  function renderCart() {
+    const n = cart.reduce((s, it) => s + it.qty, 0);
+    cartCount.textContent = n;
+    cartCount.hidden = n === 0;
+    cartBtn.setAttribute("aria-label", n ? `Abrir carrito (${n})` : "Abrir carrito");
+    cartList.replaceChildren(...cart.map((it) => {
+      const li = document.createElement("li");
+      li.className = "cart__item";
+      li.dataset.id = it.id;
+      const name = document.createElement("span");
+      name.className = "cart__name";
+      name.textContent = known.get(it.id);
+      const qty = document.createElement("div");
+      qty.className = "cart__qty";
+      qty.innerHTML = '<button type="button" data-q="-1" aria-label="Quitar uno">−</button><span></span><button type="button" data-q="1" aria-label="Agregar uno">+</button>';
+      qty.querySelector("span").textContent = it.qty;
+      const rm = document.createElement("button");
+      rm.type = "button";
+      rm.className = "cart__rm";
+      rm.dataset.rm = "";
+      rm.textContent = "Quitar";
+      li.append(name, qty, rm);
+      return li;
+    }));
+    cartEmpty.hidden = cart.length > 0;
+    cartFoot.hidden = cart.length === 0;
+    cartSend.href = `https://wa.me/${WA}?text=${encodeURIComponent(cartMessage())}`;
+  }
+  function addToCart(id) {
+    const it = cart.find((x) => x.id === id);
+    if (it) it.qty = Math.min(99, it.qty + 1); else cart.push({ id, qty: 1 });
+    save(); renderCart();
+  }
+  cartList.addEventListener("click", (e) => {
+    const li = e.target.closest(".cart__item");
+    if (!li) return;
+    const i = cart.findIndex((x) => x.id === li.dataset.id);
+    if (i < 0) return;
+    const q = e.target.closest("[data-q]");
+    if (q) {
+      cart[i].qty += +q.dataset.q;
+      if (cart[i].qty < 1) cart.splice(i, 1); else cart[i].qty = Math.min(99, cart[i].qty);
+    } else if (e.target.closest("[data-rm]")) cart.splice(i, 1);
+    else return;
+    save(); renderCart();
+  });
+  $("#cartClear").addEventListener("click", () => { cart = []; save(); renderCart(); });
+
+  let lastFocus = null;
+  function openCart() {
+    lastFocus = document.activeElement;
+    cartEl.hidden = false;
+    void cartEl.offsetWidth; // para que entre con transición
+    cartEl.classList.add("is-open");
+    cartBtn.setAttribute("aria-expanded", "true");
+    document.body.classList.add("cart-open");
+    $(".cart__close", cartEl).focus();
+  }
+  function closeCart() {
+    if (cartEl.hidden) return;
+    cartEl.classList.remove("is-open");
+    cartBtn.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("cart-open");
+    setTimeout(() => { if (!cartEl.classList.contains("is-open")) cartEl.hidden = true; }, 450);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  cartBtn.addEventListener("click", openCart);
+  $$("[data-close]", cartEl).forEach((b) => b.addEventListener("click", closeCart));
+  addEventListener("keydown", (e) => { if (e.key === "Escape") closeCart(); });
+
+  const toast = $("#toast"), toastText = $("#toastText");
+  let toastT;
+  function showToast(t) {
+    toastText.textContent = t;
+    toast.classList.add("is-on");
+    clearTimeout(toastT);
+    toastT = setTimeout(() => toast.classList.remove("is-on"), 2800);
+  }
+  $("#toastOpen").addEventListener("click", () => { toast.classList.remove("is-on"); openCart(); });
+
+  $("#grid").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-add]");
+    if (!btn) return;
+    const card = btn.closest(".card");
+    addToCart(card.dataset.id);
+    showToast(`${card.dataset.name} añadido al carrito`);
+    btn.classList.add("is-added");
+    setTimeout(() => btn.classList.remove("is-added"), 1200);
+    cartBtn.classList.remove("is-bump");
+    void cartBtn.offsetWidth;
+    cartBtn.classList.add("is-bump");
+  });
+  renderCart();
 
   /* ---------------------------------------------------------
      Loader (más corto: sólo espera el logo y los 3 viales de portada)
      --------------------------------------------------------- */
   const loader = $("#loader");
   const fill = $(".loader__mark--fill");
-  const bar = $("#loaderBar");
+  // ADN que se va formando de izquierda a derecha hasta llegar al 100%
+  const dnaCv = $("#loaderDna");
+  const dctx = dnaCv.getContext("2d");
+  let DW = 0, DH = 0;
+  function sizeDna() {
+    const r = dnaCv.getBoundingClientRect();
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    DW = r.width; DH = r.height;
+    dnaCv.width = Math.round(DW * dpr);
+    dnaCv.height = Math.round(DH * dpr);
+    dctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function drawDna(p, now) {
+    if (!DW) sizeDna();
+    if (!DW) return;
+    dctx.clearRect(0, 0, DW, DH);
+    const pad = 4, len = DW - pad * 2, cy = DH / 2, A = DH * 0.36;
+    const turns = DW < 400 ? 3 : 4;                    // vueltas de la hélice
+    const k = (Math.PI * 2 * turns) / len;
+    const ph = reduced ? 0 : now * 0.0022;             // giro lento de la hélice
+    const head = pad + len * p;                        // punto donde se está formando
+
+    // guía tenue de lo que falta por formarse
+    dctx.fillStyle = "rgba(255, 255, 255, .09)";
+    for (let x = head + 6; x < DW - pad; x += 6) dctx.fillRect(x, cy - 0.5, 1.5, 1);
+
+    // peldaños (pares de bases): crecen desde el centro al formarse
+    const step = len / (turns * 10);
+    dctx.lineWidth = 1;
+    for (let x = pad; x <= head; x += step) {
+      const a = k * (x - pad) + ph;
+      const off = A * Math.sin(a);
+      const grow = clamp((head - x) / 26);
+      dctx.strokeStyle = `rgba(165, 145, 255, ${(0.14 + 0.24 * Math.abs(Math.cos(a))) * grow})`;
+      dctx.beginPath();
+      dctx.moveTo(x, cy + off * grow);
+      dctx.lineTo(x, cy - off * grow);
+      dctx.stroke();
+    }
+
+    // las dos hebras, hechas de puntos (como el ADN del fondo); las de adelante más grandes y blancas
+    for (const sgn of [1, -1]) {
+      for (let x = pad; x <= head; x += 2.2) {
+        const a = k * (x - pad) + ph;
+        const d = (sgn * Math.cos(a) + 1) / 2;         // 1 = adelante, 0 = atrás
+        dctx.globalAlpha = (0.22 + 0.78 * d) * clamp((head - x) / 14 + 0.3);
+        dctx.fillStyle = d > 0.5 ? "#f7f7f5" : "#b4a2ff";
+        dctx.beginPath();
+        dctx.arc(x, cy + sgn * A * Math.sin(a), 0.7 + 1.1 * d, 0, 6.2832);
+        dctx.fill();
+      }
+    }
+    dctx.globalAlpha = 1;
+
+    // destello en la punta mientras se forma
+    if (p < 1) {
+      const R = A * 1.5;
+      const g = dctx.createRadialGradient(head, cy, 0, head, cy, R);
+      g.addColorStop(0, "rgba(190, 170, 255, .55)");
+      g.addColorStop(1, "rgba(139, 109, 255, 0)");
+      dctx.fillStyle = g;
+      dctx.fillRect(head - R, cy - R, R * 2, R * 2);
+    }
+  }
   const pct = $("#loaderPct");
 
-  const MIN_TIME = reduced ? 300 : 1500;
+  const MIN_TIME = reduced ? 300 : 2000;
   const critical = ["assets/web/logo-mark.webp", "assets/web/ghk-cu.webp", "assets/web/bpc-157.webp", "assets/web/tb-500.webp"];
   let loaded = 0;
   const total = critical.length + 1;
@@ -90,7 +238,7 @@
 
     const v = shown * 100;
     fill.style.setProperty("--p", (-10 + v * 1.1).toFixed(2) + "%");
-    bar.style.transform = `scaleX(${shown})`;
+    drawDna(shown, now);
     pct.textContent = String(Math.round(v)).padStart(3, "0");
 
     if (shown < 1) requestAnimationFrame(loop);
@@ -100,6 +248,9 @@
 
   function finish() {
     finished = true;
+    // la hélice completa sigue girando hasta que se va el loader
+    const spin = (now) => { if (loader.style.display === "none") return; drawDna(1, now); requestAnimationFrame(spin); };
+    if (!reduced) requestAnimationFrame(spin);
     loader.classList.add("is-pulse");
     setTimeout(() => {
       loader.classList.add("is-done");

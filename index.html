@@ -3,17 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GNXYZ — Elite Bodies</title>
-  <meta name="description" content="GNXYZ Elite Bodies. Grado de investigación con pureza verificada ≥99% por lote.">
+  <title>Péptidos de investigación en México | GNXYZ Elite Bodies</title>
+  <meta name="description" content="GNXYZ: péptidos de investigación con pureza ≥99% verificada por lote (HPLC y EM). BPC 157, TB 500, Semaglutide, Tirzepatide, Retatrutide, GHK-Cu, NAD+ y más. Pedidos por WhatsApp.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://gnxpeptidos.com/">
   <meta name="theme-color" content="#080808">
-  <link rel="icon" type="image/png" href="assets/web/logo-sm.png">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/web/icon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/web/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/web/icon-180.png">
+
+  <!-- Al compartir el enlace (WhatsApp, Facebook, etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GNXYZ Elite Bodies">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:url" content="https://gnxpeptidos.com/">
+  <meta property="og:title" content="Péptidos de investigación en México | GNXYZ">
+  <meta property="og:description" content="Pureza ≥99% verificada por lote. Catálogo de péptidos de investigación con pedidos por WhatsApp.">
+  <meta property="og:image" content="https://gnxpeptidos.com/assets/web/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GNXYZ — Péptidos de investigación, pureza ≥99%">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Datos para Google -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://gnxpeptidos.com/#org",
+        "name": "GNXYZ",
+        "alternateName": ["GNXYZ Elite Bodies", "Genexyz"],
+        "url": "https://gnxpeptidos.com/",
+        "logo": "https://gnxpeptidos.com/assets/web/icon-512.png",
+        "image": "https://gnxpeptidos.com/assets/web/og.jpg",
+        "email": "webgenexyz@gmail.com",
+        "telephone": "+52 871 226 7466",
+        "sameAs": ["https://www.instagram.com/genexiz.mx/", "https://www.facebook.com/profile.php?id=61593871436949"],
+        "contactPoint": { "@type": "ContactPoint", "telephone": "+52 871 226 7466", "contactType": "sales", "areaServed": "MX", "availableLanguage": "es" }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://gnxpeptidos.com/#web",
+        "url": "https://gnxpeptidos.com/",
+        "name": "GNXYZ",
+        "inLanguage": "es-MX",
+        "publisher": { "@id": "https://gnxpeptidos.com/#org" }
+      }
+    ]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,300..700;1,100..125,300..700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 
   <link rel="preload" as="image" href="assets/web/logo-mark.webp">
-  <link rel="stylesheet" href="styles.css?v=27">
+  <link rel="stylesheet" href="styles.css?v=31">
 </head>
 <body class="is-loading">
 
@@ -38,7 +87,7 @@
         <img class="loader__mark loader__mark--fill" src="assets/web/logo-mark.webp" alt="">
         <img class="loader__tag" src="assets/web/logo-tag.webp" alt="">
       </div>
-      <div class="loader__bar"><span id="loaderBar"></span></div>
+      <canvas class="loader__dna" id="loaderDna" aria-hidden="true"></canvas>
       <div class="loader__meta">
         <span>Cargando</span>
         <span><span id="loaderPct">000</span>%</span>
@@ -75,6 +124,10 @@
       <a href="#contacto">Contacto</a>
     </nav>
     <a class="nav__cta" href="https://wa.me/528712267466" target="_blank" rel="noopener">WhatsApp</a>
+    <button class="nav__cart" id="cartBtn" type="button" aria-label="Abrir carrito" aria-controls="cart" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M9 9V6a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <span class="nav__cart-count" id="cartCount" hidden>0</span>
+    </button>
     <button class="nav__burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
   </header>
 
@@ -84,12 +137,31 @@
     <a href="#contacto">Contacto</a>
   </div>
 
+  <!-- ============ CARRITO (se guarda sólo en este navegador; el pedido se envía por WhatsApp) ============ -->
+  <div class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+    <div class="cart__backdrop" data-close></div>
+    <div class="cart__panel">
+      <div class="cart__head">
+        <h2 class="cart__title" id="cartTitle">Carrito</h2>
+        <button class="cart__close" type="button" data-close aria-label="Cerrar carrito">×</button>
+      </div>
+      <ul class="cart__list" id="cartList"></ul>
+      <p class="cart__empty" id="cartEmpty">Tu carrito está vacío.</p>
+      <div class="cart__foot" id="cartFoot">
+        <p class="cart__note">Al enviar se abre WhatsApp con tu pedido. Ahí confirmamos disponibilidad, precio y envío.</p>
+        <a class="btn btn--light cart__send" id="cartSend" href="https://wa.me/528712267466" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+        <button class="cart__clear" id="cartClear" type="button">Vaciar carrito</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span><button type="button" id="toastOpen">Ver carrito</button></div>
+
   <main>
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="inicio">
       <div class="hero__content wrap">
-        <p class="eyebrow hero__eyebrow"><span class="dot"></span>Grado investigación · Pureza ≥99%</p>
+        <p class="eyebrow hero__eyebrow"><span class="dot"></span>Péptidos de investigación · Pureza ≥99%</p>
         <h1 class="hero__title">
           <span class="line"><span>Eleva tu</span></span>
           <span class="line"><span class="italic">estándar.</span></span>
@@ -144,7 +216,514 @@
     <!-- ============ CATÁLOGO ============ -->
     <section class="catalog" id="catalogo">
       <div class="wrap">
-        <div class="grid" id="grid"><!-- generado por main.js --></div>
+        <div class="grid" id="grid">
+        <!-- productos:inicio -->
+        <article class="card" data-line="gh" data-id="somatropin" data-name="Somatropin 10 UI" style="--i:0">
+          <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="Somatropin: ver información">
+            <div class="card__flip">
+              <div class="card__face card__front">
+                <span class="card__tag">HGH</span>
+                <span class="card__hint" aria-hidden="true">i</span>
+                <div class="card__vial"><img src="assets/web/somatropin.webp" alt="Vial de Somatropin GNXYZ" loading="lazy" decoding="async" width="420" height="700"></div>
+              </div>
+              <div class="card__face card__back">
+                <span class="card__tag">HGH · 10 UI</span>
+                <p class="card__lead">Composición corporal, recuperación y vitalidad.</p>
+                <p class="card__label">Líneas de investigación</p>
+                <ul class="card__areas"><li>Masa muscular</li><li>Composición corporal</li><li>Metabolismo de la grasa</li><li>Recuperación física</li><li>Salud ósea</li></ul>
+                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+              </div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__info">
+              <h3 class="card__name">Somatropin</h3>
+              <p class="card__sub">Human Growth Hormone</p>
+            </div>
+            <div class="card__actions">
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20Somatropin%2010%20UI." target="_blank" rel="noopener">Ordenar</a>
+              <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-line="gh" data-id="hgh-frag" data-name="HGH Frag 2 mg" style="--i:1">
+          <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="HGH Frag: ver información">
+            <div class="card__flip">
+              <div class="card__face card__front">
+                <span class="card__tag">HGH</span>
+                <span class="card__hint" aria-hidden="true">i</span>
+                <div class="card__vial"><img src="assets/web/hgh-frag.webp" alt="Vial de HGH Frag GNXYZ" loading="lazy" decoding="async" width="420" height="700"></div>
+              </div>
+              <div class="card__face card__back">
+                <span class="card__tag">HGH · 2 mg</span>
+                <p class="card__lead">Metabolismo de grasa y definición corporal.</p>
+                <p class="card__label">Líneas de investigación</p>
+                <ul class="card__areas"><li>Movilización de grasa</li><li>Metabolismo del tejido adiposo</li><li>Definición corporal</li><li>Control de grasa corporal</li></ul>
+                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+              </div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__info">
+              <h3 class="card__name">HGH Frag</h3>
+              <p class="card__sub">HGH Frag 176-191</p>
+            </div>
+            <div class="card__actions">
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20HGH%20Frag%202%20mg." target="_blank" rel="noopener">Ordenar</a>
+              <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-line="gh" data-id="ipamorelin" data-name="Ipamorelin 5 mg" style="--i:2">
+          <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="Ipamorelin: ver información">
+            <div class="card__flip">
+              <div class="card__face card__front">
+                <span class="card__tag">HGH</span>
+                <span class="card__hint" aria-hidden="true">i</span>
+                <div class="card__vial"><img src="assets/web/ipamorelin.webp" alt="Vial de Ipamorelin GNXYZ" loading="lazy" decoding="async" width="420" height="700"></div>
+              </div>
+              <div class="card__face card__back">
+                <span class="card__tag">HGH · 5 mg</span>
+                <p class="card__lead">Recuperación, bienestar y soporte muscular.</p>
+                <p class="card__label">Líneas de investigación</p>
+                <ul class="card__areas"><li>Liberación de hormona de crecimiento</li><li>Recuperación física</li><li>Masa muscular</li><li>Rendimiento</li></ul>
+                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+              </div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__info">
+              <h3 class="card__name">Ipamorelin</h3>
+              <p class="card__sub">Polvo liofilizado</p>
+            </div>
+            <div class="card__actions">
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20Ipamorelin%205%20mg." target="_blank" rel="noopener">Ordenar</a>
+              <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-line="gh" data-id="tesamorelin" data-name="Tesamorelin 5 mg" style="--i:3">
+          <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="Tesamorelin: ver información">
+            <div class="card__flip">
+              <div class="card__face card__front">
+                <span class="card__tag">HGH</span>
+                <span class="card__hint" aria-hidden="true">i</span>
+                <div class="card__vial"><img src="assets/web/tesamorelin.webp" alt="Vial de Tesamorelin GNXYZ" loading="lazy" decoding="async" width="420" height="700"></div>
+              </div>
+              <div class="card__face card__back">
+                <span class="card__tag">HGH · 5 mg</span>
+                <p class="card__lead">Grasa abdominal y composición corporal.</p>
+                <p class="card__label">Líneas de investigación</p>
+                <ul class="card__areas"><li>Grasa visceral abdominal</li><li>Composición abdominal</li><li>Hormona de crecimiento</li><li>Medidas corporales</li></ul>
+                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+              </div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__info">
+              <h3 class="card__name">Tesamorelin</h3>
+              <p class="card__sub">GHRH (1-44)</p>
+            </div>
+            <div class="card__actions">
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20Tesamorelin%205%20mg." target="_blank" rel="noopener">Ordenar</a>
+              <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-line="gh" data-id="igf-1" data-name="IGF-1 1 mg" style="--i:4">
+          <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="IGF-1: ver información">
+            <div class="card__flip">
+              <div class="card__face card__front">
+                <span class="card__tag">HGH</span>
+                <span class="card__hint" aria-hidden="true">i</span>
+                <div class="card__vial"><img src="assets/web/igf1.webp" alt="Vial de IGF-1 GNXYZ" loading="lazy" decoding="async" width="420" height="700"></div>
+              </div>
+              <div class="card__face card__back">
+                <span class="card__tag">HGH · 1 mg</span>
+                <p class="card__lead">Desarrollo muscular y recuperación avanzada.</p>
+                <p class="card__label">Líneas de investigación</p>
+                <ul class="card__areas"><li>Crecimiento celular</li><li>Desarrollo de tejidos</li><li>Masa muscular</li><li>Recuperación y adaptación</li></ul>
+                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+              </div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__info">
+              <h3 class="card__name">IGF-1</h3>
+              <p class="card__sub">Insulin-like Growth Factor 1</p>
+            </div>
+            <div class="card__actions">
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20IGF-1%201%20mg." target="_blank" rel="noopener">Ordenar</a>
+              <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-line="glp" data-id="retatrutide" data-name="Retatrutide 10 mg" style="--i:5">
+          <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="Retatrutide: ver información">
+            <div class="card__flip">
+              <div class="card__face card__front">
+                <span class="card__tag">GLP</span>
+                <span class="card__hint" aria-hidden="true">i</span>
+                <div class="card__vial"><img src="assets/web/reta.webp" alt="Vial de Retatrutide GNXYZ" loading="lazy" decoding="async" width="420" height="700"></div>
+              </div>
+              <div class="card__face card__back">
+                <span class="card__tag">GLP · 10 mg</span>
+                <p class="card__lead">Apetito y peso corporal.</p>
+                <p class="card__label">Líneas de investigación</p>
+                <ul class="card__areas"><li>Apetito y antojos</li><li>Saciedad</li><li>Peso corporal</li><li>Indicadores metabólicos</li></ul>
+                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+              </div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__info">
+              <h3 class="card__name">Retatrutide</h3>
+              <p class="card__sub">GLP-1 · GIP · Glucagón</p>
+            </div>
+            <div class="card__actions">
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20Retatrutide%2010%20mg." target="_blank" rel="noopener">Ordenar</a>
+              <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-line="glp" data-id="tirzepatide" data-name="Tirzepatide 10 mg" style="--i:6">
+          <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="Tirzepatide: ver información">
+            <div class="card__flip">
+              <div class="card__face card__front">
+                <span class="card__tag">GLP</span>
+                <span class="card__hint" aria-hidden="true">i</span>
+                <div class="card__vial"><img src="assets/web/tirzepatide.webp" alt="Vial de Tirzepatide GNXYZ" loading="lazy" decoding="async" width="420" height="700"></div>
+              </div>
+              <div class="card__face card__back">
+                <span class="card__tag">GLP · 10 mg</span>
+                <p class="card__lead">Apetito, peso y metabolismo.</p>
+                <p class="card__label">Líneas de investigación</p>
+                <ul class="card__areas"><li>Apetito</li><li>Saciedad prolongada</li><li>Peso y grasa corporal</li><li>Control de la glucosa</li></ul>
+                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+              </div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__info">
+              <h3 class="card__name">Tirzepatide</h3>
+              <p class="card__sub">GIP · GLP-1</p>
+            </div>
+            <div class="card__actions">
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20Tirzepatide%2010%20mg." target="_blank" rel="noopener">Ordenar</a>
+              <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-line="glp" data-id="semaglutide" data-name="Semaglutide 10 mg" style="--i:7">
+          <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="Semaglutide: ver información">
+            <div class="card__flip">
+              <div class="card__face card__front">
+                <span class="card__tag">GLP</span>
+                <span class="card__hint" aria-hidden="true">i</span>
+                <div class="card__vial"><img src="assets/web/semaglutide.webp" alt="Vial de Semaglutide GNXYZ" loading="lazy" decoding="async" width="420" height="700"></div>
+              </div>
+              <div class="card__face card__back">
+                <span class="card__tag">GLP · 10 mg</span>
+                <p class="card__lead">Apetito, saciedad y peso corporal.</p>
+                <p class="card__label">Líneas de investigación</p>
+                <ul class="card__areas"><li>Hambre y antojos</li><li>Saciedad</li><li>Peso corporal</li><li>Control de la glucosa</li></ul>
+                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+              </div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__info">
+              <h3 class="card__name">Semaglutide</h3>
+              <p class="card__sub">GLP-1</p>
+            </div>
+            <div class="card__actions">
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20Semaglutide%2010%20mg." target="_blank" rel="noopener">Ordenar</a>
+              <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-line="metabolico" data-id="mots-c" data-name="MOTS-C 10 mg" style="--i:8">
+          <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="MOTS-C: ver información">
+            <div class="card__flip">
+              <div class="card__face card__front">
+                <span class="card__tag">Metabólico</span>
+                <span class="card__hint" aria-hidden="true">i</span>
+                <div class="card__vial"><img src="assets/web/mots-c.webp" alt="Vial de MOTS-C GNXYZ" loading="lazy" decoding="async" width="420" height="700"></div>
+              </div>
+              <div class="card__face card__back">
+                <span class="card__tag">Metabólico · 10 mg</span>
+                <p class="card__lead">Energía celular, resistencia y metabolismo.</p>
+                <p class="card__label">Líneas de investigación</p>
+                <ul class="card__areas"><li>Energía celular</li><li>Uso de glucosa muscular</li><li>Adaptación al ejercicio</li><li>Flexibilidad metabólica</li></ul>
+                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+              </div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__info">
+              <h3 class="card__name">MOTS-C</h3>
+              <p class="card__sub">Polvo liofilizado</p>
+            </div>
+            <div class="card__actions">
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20MOTS-C%2010%20mg." target="_blank" rel="noopener">Ordenar</a>
+              <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-line="metabolico" data-id="nad" data-name="NAD+ 500 mg" style="--i:9">
+          <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="NAD+: ver información">
+            <div class="card__flip">
+              <div class="card__face card__front">
+                <span class="card__tag">Metabólico</span>
+                <span class="card__hint" aria-hidden="true">i</span>
+                <div class="card__vial"><img src="assets/web/nad.webp" alt="Vial de NAD+ GNXYZ" loading="lazy" decoding="async" width="420" height="700"></div>
+              </div>
+              <div class="card__face card__back">
+                <span class="card__tag">Metabólico · 500 mg</span>
+                <p class="card__lead">Energía celular y vitalidad.</p>
+                <p class="card__label">Líneas de investigación</p>
+                <ul class="card__areas"><li>Producción de energía celular</li><li>Metabolismo celular</li><li>Reparación celular</li><li>Estrés oxidativo</li></ul>
+                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+              </div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__info">
+              <h3 class="card__name">NAD+</h3>
+              <p class="card__sub">Nicotinamide Adenine Dinucleotide</p>
+            </div>
+            <div class="card__actions">
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20NAD%2B%20500%20mg." target="_blank" rel="noopener">Ordenar</a>
+              <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-line="metabolico" data-id="hcg" data-name="HCG 5000 UI" style="--i:10">
+          <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="HCG 5000 UI: ver información">
+            <div class="card__flip">
+              <div class="card__face card__front">
+                <span class="card__tag">Metabólico</span>
+                <span class="card__hint" aria-hidden="true">i</span>
+                <div class="card__vial"><img src="assets/web/hcg.webp" alt="Vial de HCG 5000 UI GNXYZ" loading="lazy" decoding="async" width="420" height="700"></div>
+              </div>
+              <div class="card__face card__back">
+                <span class="card__tag">Metabólico · 5000 UI</span>
+                <p class="card__lead">Soporte hormonal y función reproductiva.</p>
+                <p class="card__label">Líneas de investigación</p>
+                <ul class="card__areas"><li>Función testicular</li><li>Producción de testosterona</li><li>Fertilidad</li><li>Función reproductiva masculina</li></ul>
+                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+              </div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__info">
+              <h3 class="card__name">HCG 5000 UI</h3>
+              <p class="card__sub">Human Chorionic Gonadotropin</p>
+            </div>
+            <div class="card__actions">
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20HCG%205000%20UI." target="_blank" rel="noopener">Ordenar</a>
+              <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-line="metabolico" data-id="ss-31" data-name="SS-31 5 mg" style="--i:11">
+          <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="SS-31: ver información">
+            <div class="card__flip">
+              <div class="card__face card__front">
+                <span class="card__tag">Metabólico</span>
+                <span class="card__hint" aria-hidden="true">i</span>
+                <div class="card__vial"><img src="assets/web/ss31.webp" alt="Vial de SS-31 GNXYZ" loading="lazy" decoding="async" width="420" height="700"></div>
+              </div>
+              <div class="card__face card__back">
+                <span class="card__tag">Metabólico · 5 mg</span>
+                <p class="card__lead">Función mitocondrial.</p>
+                <p class="card__label">Líneas de investigación</p>
+                <ul class="card__areas"><li>Función mitocondrial</li><li>Energía celular</li><li>Rendimiento</li><li>Desempeño cognitivo</li></ul>
+                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+              </div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__info">
+              <h3 class="card__name">SS-31</h3>
+              <p class="card__sub">Elamipretide</p>
+            </div>
+            <div class="card__actions">
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20SS-31%205%20mg." target="_blank" rel="noopener">Ordenar</a>
+              <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-line="health" data-id="bpc-157" data-name="BPC 157 5 mg" style="--i:12">
+          <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="BPC 157: ver información">
+            <div class="card__flip">
+              <div class="card__face card__front">
+                <span class="card__tag">Health</span>
+                <span class="card__hint" aria-hidden="true">i</span>
+                <div class="card__vial"><img src="assets/web/bpc-157.webp" alt="Vial de BPC 157 GNXYZ" loading="lazy" decoding="async" width="420" height="700"></div>
+              </div>
+              <div class="card__face card__back">
+                <span class="card__tag">Health · 5 mg</span>
+                <p class="card__lead">Recuperación de tejidos, tendones y movilidad.</p>
+                <p class="card__label">Líneas de investigación</p>
+                <ul class="card__areas"><li>Reparación de tejidos</li><li>Tendones y ligamentos</li><li>Tejidos blandos</li><li>Movilidad</li></ul>
+                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+              </div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__info">
+              <h3 class="card__name">BPC 157</h3>
+              <p class="card__sub">Pentadecapéptido · 15 aminoácidos</p>
+            </div>
+            <div class="card__actions">
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20BPC%20157%205%20mg." target="_blank" rel="noopener">Ordenar</a>
+              <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-line="health" data-id="tb-500" data-name="TB 500 5 mg" style="--i:13">
+          <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="TB 500: ver información">
+            <div class="card__flip">
+              <div class="card__face card__front">
+                <span class="card__tag">Health</span>
+                <span class="card__hint" aria-hidden="true">i</span>
+                <div class="card__vial"><img src="assets/web/tb-500.webp" alt="Vial de TB 500 GNXYZ" loading="lazy" decoding="async" width="420" height="700"></div>
+              </div>
+              <div class="card__face card__back">
+                <span class="card__tag">Health · 5 mg</span>
+                <p class="card__lead">Movilidad, reparación y recuperación física.</p>
+                <p class="card__label">Líneas de investigación</p>
+                <ul class="card__areas"><li>Reparación de tejidos</li><li>Movilidad celular</li><li>Músculos y tejidos blandos</li><li>Flexibilidad</li></ul>
+                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+              </div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__info">
+              <h3 class="card__name">TB 500</h3>
+              <p class="card__sub">Thymosin Beta-4</p>
+            </div>
+            <div class="card__actions">
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20TB%20500%205%20mg." target="_blank" rel="noopener">Ordenar</a>
+              <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-line="health" data-id="bpc-tb" data-name="BPC 157 + TB 500" style="--i:14">
+          <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="BPC 157 + TB 500: ver información">
+            <div class="card__flip">
+              <div class="card__face card__front">
+                <span class="card__tag">Health</span>
+                <span class="card__hint" aria-hidden="true">i</span>
+                <div class="card__vial"><img src="assets/web/bpc-tb.webp" alt="Vial de BPC 157 + TB 500 GNXYZ" loading="lazy" decoding="async" width="420" height="700"></div>
+              </div>
+              <div class="card__face card__back">
+                <span class="card__tag">Health</span>
+                <p class="card__lead">Soporte de tejidos.</p>
+                <p class="card__label">Líneas de investigación</p>
+                <ul class="card__areas"><li>Reparación y recuperación de tejidos</li><li>Soporte articular</li><li>Soporte muscular</li></ul>
+                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+              </div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__info">
+              <h3 class="card__name">BPC 157 + TB 500</h3>
+              <p class="card__sub">Pentadecapéptido · Thymosin Beta-4</p>
+            </div>
+            <div class="card__actions">
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20BPC%20157%20%2B%20TB%20500." target="_blank" rel="noopener">Ordenar</a>
+              <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-line="health" data-id="ghk-cu" data-name="GHK-Cu 50 mg" style="--i:15">
+          <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="GHK-Cu: ver información">
+            <div class="card__flip">
+              <div class="card__face card__front">
+                <span class="card__tag">Health</span>
+                <span class="card__hint" aria-hidden="true">i</span>
+                <div class="card__vial"><img src="assets/web/ghk-cu.webp" alt="Vial de GHK-Cu GNXYZ" loading="lazy" decoding="async" width="420" height="700"></div>
+              </div>
+              <div class="card__face card__back">
+                <span class="card__tag">Health · 50 mg</span>
+                <p class="card__lead">Piel firme, renovación y apariencia saludable.</p>
+                <p class="card__label">Líneas de investigación</p>
+                <ul class="card__areas"><li>Colágeno y elastina</li><li>Firmeza de la piel</li><li>Elasticidad e hidratación</li><li>Folículos capilares</li></ul>
+                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+              </div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__info">
+              <h3 class="card__name">GHK-Cu</h3>
+              <p class="card__sub">Copper Glycyl-Histidyl-Lysine</p>
+            </div>
+            <div class="card__actions">
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20GHK-Cu%2050%20mg." target="_blank" rel="noopener">Ordenar</a>
+              <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-line="health" data-id="glow" data-name="GLOW 70 mg" style="--i:16">
+          <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="GLOW: ver información">
+            <div class="card__flip">
+              <div class="card__face card__front">
+                <span class="card__tag">Health</span>
+                <span class="card__hint" aria-hidden="true">i</span>
+                <div class="card__vial"><img src="assets/web/glow.webp" alt="Vial de GLOW GNXYZ" loading="lazy" decoding="async" width="420" height="700"></div>
+              </div>
+              <div class="card__face card__back">
+                <span class="card__tag">Health · 70 mg</span>
+                <p class="card__lead">Piel, firmeza y recuperación.</p>
+                <p class="card__label">Líneas de investigación</p>
+                <ul class="card__areas"><li>Colágeno y elastina</li><li>Firmeza de la piel</li><li>Reparación de tejidos</li><li>Líneas de expresión</li></ul>
+                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+              </div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__info">
+              <h3 class="card__name">GLOW</h3>
+              <p class="card__sub">GHK-Cu · TB 500 · BPC 157</p>
+            </div>
+            <div class="card__actions">
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20GLOW%2070%20mg." target="_blank" rel="noopener">Ordenar</a>
+              <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-line="health" data-id="klow" data-name="KLOW 80 mg" style="--i:17">
+          <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="KLOW: ver información">
+            <div class="card__flip">
+              <div class="card__face card__front">
+                <span class="card__tag">Health</span>
+                <span class="card__hint" aria-hidden="true">i</span>
+                <div class="card__vial"><img src="assets/web/klow.webp" alt="Vial de KLOW GNXYZ" loading="lazy" decoding="async" width="420" height="700"></div>
+              </div>
+              <div class="card__face card__back">
+                <span class="card__tag">Health · 80 mg</span>
+                <p class="card__lead">Fórmula multicomponente.</p>
+                <p class="card__label">Líneas de investigación</p>
+                <ul class="card__areas"><li>Bienestar integral</li><li>Rendimiento</li><li>Mecanismos combinados</li></ul>
+                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+              </div>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="card__info">
+              <h3 class="card__name">KLOW</h3>
+              <p class="card__sub">GHK-Cu · TB 500 · BPC 157 · KPV</p>
+            </div>
+            <div class="card__actions">
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20KLOW%2080%20mg." target="_blank" rel="noopener">Ordenar</a>
+              <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
+            </div>
+          </div>
+        </article>
+        <!-- productos:fin -->
+        </div>
       </div>
     </section>
 
@@ -225,15 +804,20 @@
   <footer class="footer">
     <div class="wrap footer__inner">
       <img src="assets/web/logo.webp" alt="GNXYZ Elite Bodies" class="footer__logo" loading="lazy" width="840" height="197">
-      <p class="footer__legal">Productos para uso exclusivo de investigación. No destinados a diagnosticar, tratar o prevenir enfermedades. Sitio sólo para mayores de 18 años.</p>
+      <p class="footer__legal">Productos para uso exclusivo de investigación en laboratorio. No aptos para consumo humano ni animal. No destinados a diagnosticar, tratar, curar o prevenir enfermedades. La información de este sitio no es consejo médico. Sitio sólo para mayores de 18 años.</p>
+      <nav class="footer__links" aria-label="Legal">
+        <a href="politicas.html#terminos">Términos de uso</a>
+        <a href="politicas.html#privacidad">Aviso de privacidad</a>
+        <a href="politicas.html#aviso-legal">Aviso legal</a>
+        <a href="politicas.html#propiedad">Propiedad intelectual</a>
+      </nav>
       <div class="footer__bottom">
-        <span>© 2026 GNXYZ — Derechos reservados</span>
-        <a href="politicas.html">Términos y privacidad</a>
+        <span>© 2026 GNXYZ — Todos los derechos reservados</span>
         <a href="#inicio" class="to-top">Volver arriba ↑</a>
       </div>
     </div>
   </footer>
 
-  <script src="main.js?v=24"></script>
+  <script src="main.js?v=27"></script>
 </body>
 </html>

@@ -3,25 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Términos y privacidad — GNXYZ</title>
+  <title>Términos, privacidad y aviso legal | GNXYZ</title>
+  <meta name="description" content="Términos de uso, aviso de privacidad, aviso legal y propiedad intelectual de GNXYZ, péptidos de investigación.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://gnxpeptidos.com/politicas.html">
   <meta name="theme-color" content="#080808">
-  <meta name="robots" content="noindex">
-  <link rel="icon" type="image/png" href="assets/web/logo-sm.png">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/web/icon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/web/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/web/icon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,300..700;1,100..125,300..700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=31">
   <style>
     .legal { max-width: 760px; margin: 0 auto; padding: 120px var(--gutter) 80px; }
     .legal__back { display: inline-flex; gap: 8px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-2); }
     .legal__back:hover { color: var(--fg); }
     .legal h1 { margin: 28px 0 8px; font-size: clamp(32px, 5vw, 52px); font-weight: 600; letter-spacing: -.03em; line-height: 1.05; }
     .legal .date { font-family: var(--f-mono); font-size: 11px; color: var(--fg-3); }
-    .legal h2 { margin: 48px 0 14px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 22px; font-weight: 600; letter-spacing: -.015em; scroll-margin-top: 90px; }
+    .legal__toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 0; padding: 0; list-style: none; }
+    .legal__toc a { display: inline-block; padding: 8px 14px; border: 1px solid var(--line-2); border-radius: 999px; font-size: 12.5px; color: var(--fg-2); text-decoration: none !important; }
+    .legal__toc a:hover { color: var(--fg); border-color: var(--fg); }
+    .legal h2 { margin: 56px 0 14px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 24px; font-weight: 600; letter-spacing: -.015em; scroll-margin-top: 90px; }
     .legal h3 { margin: 26px 0 8px; font-size: 15px; font-weight: 600; }
     .legal p, .legal li { color: var(--fg-2); font-size: 15px; }
     .legal ul { padding-left: 20px; }
+    .legal li + li { margin-top: 4px; }
+    .legal strong { color: var(--fg); font-weight: 600; }
     .legal a:not(.legal__back) { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+    .legal__box { margin: 22px 0 0; padding: 18px 20px; border: 1px solid var(--line-2); border-radius: 10px; background: rgba(139, 109, 255, .06); }
+    .legal__box p { margin: 0; }
     .legal__nav { position: fixed; top: 0; left: 0; right: 0; height: 64px; display: flex; align-items: center; padding: 0 var(--gutter); background: rgba(8,8,8,.75); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); z-index: 10; }
     .legal__nav img { height: 20px; width: auto; }
   </style>
@@ -38,43 +51,106 @@
 
   <main class="legal">
     <a class="legal__back" href="index.html">← Volver</a>
-    <h1>Términos de uso y Aviso de privacidad</h1>
-    <p class="date">Última actualización: 3 de diciembre de 2026</p>
+    <h1>Términos, privacidad y aviso legal</h1>
+    <p class="date">Última actualización: 11 de diciembre de 2026</p>
+    <ul class="legal__toc">
+      <li><a href="#terminos">Términos de uso</a></li>
+      <li><a href="#privacidad">Aviso de privacidad</a></li>
+      <li><a href="#aviso-legal">Aviso legal</a></li>
+      <li><a href="#propiedad">Propiedad intelectual</a></li>
+    </ul>
 
+    <div class="legal__box">
+      <p><strong>Uso exclusivo de investigación.</strong> Los productos de GNXYZ son materiales para investigación en laboratorio. No son medicamentos, suplementos alimenticios ni cosméticos, y no son aptos para consumo humano ni animal.</p>
+    </div>
+
+    <!-- ===================== TÉRMINOS ===================== -->
     <h2 id="terminos">Términos de uso</h2>
-    <h3>1. Sólo mayores de edad</h3>
-    <p>Este sitio es exclusivo para personas mayores de 18 años. Al entrar confirmas que eres mayor de edad. Si no lo eres, debes salir del sitio.</p>
-    <h3>2. Uso de los productos</h3>
-    <p>Los productos que se muestran son para uso exclusivo de investigación. No están destinados a diagnosticar, tratar, curar o prevenir ninguna enfermedad, y la información de este sitio no es consejo médico. Consulta a un profesional de la salud antes de tomar cualquier decisión sobre tu salud.</p>
-    <h3>3. Información del sitio</h3>
-    <p>Este sitio es una vitrina informativa. No se realizan compras ni pagos dentro de él: los pedidos y dudas se atienden por WhatsApp o correo, donde se confirman disponibilidad, precio y condiciones de cada pedido.</p>
-    <h3>4. Marca y contenido</h3>
-    <p>La marca GNXYZ, los logotipos, las imágenes y los textos de este sitio pertenecen a sus titulares y no pueden usarse sin autorización.</p>
-    <h3>5. Cambios</h3>
-    <p>Podemos actualizar estos términos. La versión vigente es la publicada en esta página.</p>
 
+    <h3>1. Aceptación</h3>
+    <p>Al entrar y usar gnxpeptidos.com (el “sitio”) aceptas estos términos. Si no estás de acuerdo, por favor no uses el sitio.</p>
+
+    <h3>2. Sólo mayores de edad</h3>
+    <p>El sitio es exclusivo para personas mayores de 18 años. Al entrar confirmas que eres mayor de edad. No vendemos a menores de edad y podemos cancelar cualquier pedido si tenemos dudas sobre la edad del comprador.</p>
+
+    <h3>3. Uso de los productos</h3>
+    <ul>
+      <li>Los productos se ofrecen <strong>únicamente para investigación científica y uso en laboratorio</strong>.</li>
+      <li>No están destinados a diagnosticar, tratar, curar, mitigar o prevenir ninguna enfermedad, ni a usarse en personas o animales.</li>
+      <li>Las “líneas de investigación” que se mencionan en cada producto describen áreas en las que esas sustancias se estudian. No son promesas de resultados ni indicaciones de uso.</li>
+      <li>Al hacer un pedido declaras que comprarás y usarás los productos de manera lícita, sólo para fines de investigación, y que cuentas con la preparación necesaria para manejarlos y almacenarlos de forma segura.</li>
+    </ul>
+
+    <h3>4. Pedidos</h3>
+    <ul>
+      <li>En el sitio no se hacen pagos ni se guardan datos de tarjetas. El botón <strong>Ordenar</strong> y el <strong>carrito</strong> sólo preparan un mensaje que tú decides enviar por WhatsApp.</li>
+      <li>Un pedido queda confirmado sólo cuando, por WhatsApp o correo, te confirmamos disponibilidad, precio total, forma de pago y envío, y se recibe el pago.</li>
+      <li>Podemos rechazar o cancelar un pedido si hay indicios de uso no permitido, si el comprador es menor de edad o si no es posible enviarlo de forma legal y segura. Si ya se hubiera pagado, se reembolsa.</li>
+    </ul>
+
+    <h3>5. Precios, envíos y devoluciones</h3>
+    <p>Los precios, tiempos y costos de envío, y las condiciones de cambios y devoluciones se informan por WhatsApp antes de confirmar cada pedido y quedan por escrito en la conversación. Nada en estos términos limita los derechos que te da la Ley Federal de Protección al Consumidor.</p>
+
+    <h3>6. Responsabilidad</h3>
+    <p>La información del sitio se ofrece tal como está y puede cambiar sin aviso. En la medida que lo permita la ley, GNXYZ no es responsable por daños que resulten de un uso de los productos distinto al de investigación, de un manejo o almacenamiento inadecuado, o del incumplimiento de las leyes aplicables por parte del comprador.</p>
+
+    <h3>7. Enlaces a otros sitios</h3>
+    <p>El sitio enlaza a WhatsApp, Instagram y Facebook. Esos servicios son de terceros y tienen sus propios términos y políticas.</p>
+
+    <h3>8. Cambios y ley aplicable</h3>
+    <p>Podemos actualizar estos términos; la versión vigente es la publicada en esta página, con su fecha. Estos términos se rigen por las leyes de los Estados Unidos Mexicanos. Para cualquier controversia, las partes se someten a los tribunales competentes del domicilio de GNXYZ en México, sin perjuicio de los derechos que la ley te otorga como consumidor ante la PROFECO.</p>
+
+    <!-- ===================== PRIVACIDAD ===================== -->
     <h2 id="privacidad">Aviso de privacidad</h2>
+
     <h3>Responsable</h3>
-    <p>GNXYZ es responsable del tratamiento de los datos personales que nos compartas. Contacto: <a href="mailto:webgenexyz@gmail.com">webgenexyz@gmail.com</a>.</p>
+    <p>GNXYZ es responsable del tratamiento de los datos personales que nos compartas. Contacto para todo lo relacionado con tus datos: <a href="mailto:webgenexyz@gmail.com">webgenexyz@gmail.com</a>.</p>
+
     <h3>Qué datos recabamos</h3>
     <ul>
-      <li>Este sitio no tiene formularios, no crea cuentas y no usa cookies de publicidad ni de análisis.</li>
-      <li>Sólo guarda en tu propio navegador que confirmaste ser mayor de edad, para no volver a preguntarte. Puedes borrarlo limpiando los datos del sitio en tu navegador.</li>
-      <li>Si nos escribes por WhatsApp, correo, Instagram o Facebook, recibiremos los datos que tú nos envíes (por ejemplo, tu nombre, número y mensaje).</li>
+      <li><strong>En el sitio:</strong> ninguno. El sitio no tiene formularios ni cuentas, y no usa cookies de publicidad ni de análisis.</li>
+      <li><strong>En tu navegador:</strong> el sitio guarda en tu propio dispositivo (almacenamiento local) que confirmaste ser mayor de edad y los productos de tu carrito. Esa información no se envía a nadie. Puedes borrarla vaciando el carrito o limpiando los datos del sitio en tu navegador.</li>
+      <li><strong>Cuando nos escribes</strong> por WhatsApp, correo, Instagram o Facebook: los datos que tú nos envíes, por ejemplo nombre, número de teléfono, mensaje, productos de tu pedido y, para el envío, nombre de quien recibe, dirección y teléfono.</li>
     </ul>
+    <p>No solicitamos datos personales sensibles ni datos de menores de edad.</p>
+
     <h3>Para qué los usamos</h3>
-    <p>Para responder tus preguntas, atender tus pedidos y dar seguimiento a tus envíos. No vendemos tus datos.</p>
+    <p>Para responder tus preguntas, preparar y confirmar tus pedidos, coordinar el pago y el envío, y darte seguimiento. No usamos tus datos para publicidad de terceros y no los vendemos.</p>
+
+    <h3>Con quién los compartimos</h3>
+    <p>Sólo con la empresa de paquetería, con los datos necesarios para entregar tu pedido, o cuando una autoridad competente lo requiera conforme a la ley.</p>
+
     <h3>Servicios de terceros</h3>
-    <p>El sitio se aloja en GitHub Pages y carga tipografías desde Google Fonts; estos servicios pueden registrar tu dirección IP de forma técnica al visitar la página. WhatsApp, Instagram y Facebook tratan tus datos según sus propias políticas.</p>
-    <h3>Tus derechos</h3>
-    <p>Puedes solicitar el acceso, rectificación, cancelación u oposición al uso de tus datos (derechos ARCO), o revocar tu consentimiento, escribiendo a <a href="mailto:webgenexyz@gmail.com">webgenexyz@gmail.com</a>.</p>
+    <p>El sitio se aloja en GitHub Pages y carga tipografías desde Google Fonts; estos servicios pueden registrar tu dirección IP de forma técnica al visitar la página. WhatsApp, Instagram y Facebook (Meta) tratan tus datos según sus propias políticas.</p>
+
+    <h3>Seguridad</h3>
+    <p>El sitio funciona siempre con conexión cifrada (HTTPS). Nunca te pediremos contraseñas ni datos de tarjeta por WhatsApp.</p>
+
+    <h3>Tus derechos (ARCO)</h3>
+    <p>Puedes pedir el acceso, rectificación, cancelación u oposición al uso de tus datos, o revocar tu consentimiento, escribiendo a <a href="mailto:webgenexyz@gmail.com">webgenexyz@gmail.com</a> con tu nombre, el derecho que quieres ejercer y un medio para responderte. Te responderemos en un plazo máximo de 20 días hábiles.</p>
+
     <h3>Cambios a este aviso</h3>
-    <p>Cualquier cambio se publicará en esta misma página.</p>
+    <p>Cualquier cambio se publicará en esta misma página, con su fecha de actualización.</p>
+
+    <!-- ===================== AVISO LEGAL ===================== -->
+    <h2 id="aviso-legal">Aviso legal</h2>
+    <ul>
+      <li>El contenido del sitio es informativo y está dirigido a un público adulto interesado en investigación. <strong>No es consejo médico</strong> ni sustituye la opinión de un profesional de la salud.</li>
+      <li>Las descripciones resumen áreas en las que estas sustancias se estudian en la literatura científica. No afirman que el producto produzca esos efectos en personas.</li>
+      <li>Los nombres de las sustancias se usan sólo para identificarlas. Las marcas de terceros que se mencionen pertenecen a sus titulares.</li>
+      <li>Las imágenes de los productos son ilustrativas; la presentación puede variar.</li>
+    </ul>
+
+    <!-- ===================== PROPIEDAD INTELECTUAL ===================== -->
+    <h2 id="propiedad">Propiedad intelectual y licencia de uso</h2>
+    <p>La marca GNXYZ, los logotipos, el diseño del sitio, las fotografías, los textos y el código son propiedad de GNXYZ o se usan con autorización, y están protegidos por las leyes de propiedad industrial y derechos de autor. <strong>Todos los derechos reservados.</strong></p>
+    <p>Te damos una licencia limitada, personal y no comercial para ver el sitio y compartir su enlace. No está permitido copiar, descargar de forma masiva, modificar, volver a publicar o usar con fines comerciales las imágenes, textos o el diseño sin autorización por escrito.</p>
+    <p>Si crees que algún contenido del sitio infringe tus derechos, escríbenos a <a href="mailto:webgenexyz@gmail.com">webgenexyz@gmail.com</a> y lo revisaremos.</p>
   </main>
 
   <footer class="footer">
     <div class="wrap footer__bottom">
-      <span>© 2026 GNXYZ — Derechos reservados</span>
+      <span>© 2026 GNXYZ — Todos los derechos reservados</span>
       <a href="index.html" class="to-top">Volver al sitio</a>
     </div>
   </footer>
