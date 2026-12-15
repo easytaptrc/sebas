@@ -427,6 +427,7 @@
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
     showAll.hidden = key === "all";
+    $$(".group").forEach((g) => g.classList.toggle("is-hidden", key !== "all" && g.dataset.line !== key));
     cards.forEach((c) => {
       const show = key === "all" || c.dataset.line === key;
       c.classList.toggle("is-hidden", !show);
