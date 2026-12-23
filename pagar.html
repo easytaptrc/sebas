@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finalizar pedido | GNXYZ</title>
+  <meta name="description" content="Finaliza tu pedido en GNXYZ.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://gnxpeptidos.com/pagar.html">
+  <meta name="theme-color" content="#080808">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/web/icon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/web/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/web/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,300..700;1,100..125,300..700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=36">
+</head>
+<body class="shop">
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora__layer aurora__layer--violet" style="opacity:.6">
+      <i class="blob blob--v1"></i><i class="blob blob--v2"></i><i class="blob blob--v3"></i>
+    </div>
+    <div class="aurora__grain"></div>
+  </div>
+
+  <header class="shop__nav wrap">
+    <a href="index.html" aria-label="GNXYZ, inicio"><img src="assets/web/logo-mark.webp" alt="GNXYZ" width="166" height="30"></a>
+    <a class="shop__back" href="index.html#productos">Seguir comprando</a>
+  </header>
+
+  <main class="shop__main wrap">
+    <p class="shop__aviso" id="aviso" role="alert" hidden></p>
+    <h1 class="shop__title">Finalizar <span class="italic">pedido.</span></h1>
+    <noscript><p class="shop__aviso">Activa JavaScript para pagar en línea o pide por WhatsApp al 871 226 7466.</p></noscript>
+
+    <div id="vacio" hidden>
+      <p class="shop__lead">Tu carrito está vacío.</p>
+      <a class="btn btn--light" href="index.html#productos">Ver productos</a>
+    </div>
+
+    <div class="shop__grid" id="tienda" hidden>
+      <div>
+        <form id="pagar" hidden>
+          <fieldset>
+            <legend>Tus datos</legend>
+          <label class="f f--full"><span>Nombre completo</span><input name="nombre" autocomplete="name" required minlength="3" maxlength="100"></label>
+          <label class="f "><span>Correo</span><input name="correo" type="email" autocomplete="email" inputmode="email" required maxlength="200"></label>
+          <label class="f "><span>Teléfono (10 dígitos)</span><input name="telefono" type="tel" autocomplete="tel-national" inputmode="tel" required maxlength="20"></label>
+          </fieldset>
+          <fieldset>
+            <legend>Dirección de envío</legend>
+          <label class="f f--full"><span>Calle y número</span><input name="calle" autocomplete="address-line1" required minlength="3" maxlength="150"></label>
+          <label class="f "><span>Colonia</span><input name="colonia" autocomplete="address-level3" required minlength="2" maxlength="100"></label>
+          <label class="f "><span>Código postal</span><input name="cp" autocomplete="postal-code" inputmode="numeric" required pattern="[0-9]{5}" maxlength="5" title="5 dígitos"></label>
+          <label class="f "><span>Ciudad o municipio</span><input name="ciudad" autocomplete="address-level2" required minlength="2" maxlength="80"></label>
+          <label class="f"><span>Estado</span><select name="estado" autocomplete="address-level1" required><option value="">Elige tu estado</option><option>Aguascalientes</option><option>Baja California</option><option>Baja California Sur</option><option>Campeche</option><option>Chiapas</option><option>Chihuahua</option><option>Ciudad de México</option><option>Coahuila</option><option>Colima</option><option>Durango</option><option>Estado de México</option><option>Guanajuato</option><option>Guerrero</option><option>Hidalgo</option><option>Jalisco</option><option>Michoacán</option><option>Morelos</option><option>Nayarit</option><option>Nuevo León</option><option>Oaxaca</option><option>Puebla</option><option>Querétaro</option><option>Quintana Roo</option><option>San Luis Potosí</option><option>Sinaloa</option><option>Sonora</option><option>Tabasco</option><option>Tamaulipas</option><option>Tlaxcala</option><option>Veracruz</option><option>Yucatán</option><option>Zacatecas</option></select></label>
+          <label class="f f--full"><span>Referencias (opcional)</span><input name="referencias" maxlength="200"></label>
+          </fieldset>
+          <label class="check"><input type="checkbox" name="acepto" required><span>Soy mayor de 18 años, compro para uso de investigación y acepto los <a href="politicas.html#terminos" target="_blank">Términos</a> y el <a href="politicas.html#privacidad" target="_blank">Aviso de privacidad</a>.</span></label>
+          <p class="shop__error" id="pagarError" role="alert" hidden></p>
+          <button class="btn btn--light shop__cta" id="pagarBtn" type="submit">Continuar al pago</button>
+          <p class="shop__small" id="pagarNota">Pagas en la página segura de Stripe con transferencia SPEI, OXXO, Visa, Mastercard, Apple Pay o Google Pay. No vemos ni guardamos los datos de tu tarjeta.</p>
+        </form>
+        <div id="whats" hidden>
+          <h2 class="shop__h2">Confírmalo por WhatsApp</h2>
+          <p class="shop__lead" id="whatsMotivo"></p>
+          <a class="btn btn--light shop__cta" id="whatsEnviar" href="https://wa.me/528712267466" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+        </div>
+      </div>
+
+      <aside class="resumen" aria-labelledby="resumenT">
+        <h2 class="shop__h2" id="resumenT">Resumen</h2>
+        <ul id="resumenLista"></ul>
+        <dl>
+          <div><dt>Subtotal</dt><dd id="resumenSub"></dd></div>
+          <div><dt>Envío</dt><dd id="resumenEnvio"></dd></div>
+          <div class="resumen__total"><dt>Total</dt><dd id="resumenTotal"></dd></div>
+        </dl>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <nav class="footer__links" aria-label="Legal">
+        <a href="rastrear.html">Rastrear pedido</a>
+        <a href="politicas.html#terminos">Términos de uso</a>
+        <a href="politicas.html#envios">Envíos y devoluciones</a>
+        <a href="politicas.html#privacidad">Aviso de privacidad</a>
+      </nav>
+      <div class="footer__bottom"><span>© 2026 GNXYZ — Todos los derechos reservados</span></div>
+    </div>
+  </footer>
+  <script src="tienda.js?v=2"></script>
+</body>
+</html>

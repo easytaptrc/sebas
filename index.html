@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Péptidos de investigación en México | GNXYZ Elite Bodies</title>
-  <meta name="description" content="GNXYZ: péptidos de investigación con pureza ≥99% verificada por lote (HPLC y EM). BPC 157, TB 500, Semaglutide, Tirzepatide, Retatrutide, GHK-Cu, NAD+ y más. Pedidos por WhatsApp.">
+  <meta name="description" content="GNXYZ: péptidos de investigación con pureza ≥99% verificada por lote (HPLC y EM). BPC 157, TB 500, Semaglutide, Tirzepatide, Retatrutide, GHK-Cu, NAD+ y más. Haz tu pedido en línea.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://gnxpeptidos.com/">
   <meta name="theme-color" content="#080808">
@@ -20,7 +20,7 @@
   <meta property="og:locale" content="es_MX">
   <meta property="og:url" content="https://gnxpeptidos.com/">
   <meta property="og:title" content="Péptidos de investigación en México | GNXYZ">
-  <meta property="og:description" content="Pureza ≥99% verificada por lote. Catálogo de péptidos de investigación con pedidos por WhatsApp.">
+  <meta property="og:description" content="Pureza ≥99% verificada por lote. Catálogo de péptidos de investigación. Haz tu pedido en línea.">
   <meta property="og:image" content="https://gnxpeptidos.com/assets/web/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -62,7 +62,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,300..700;1,100..125,300..700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 
   <link rel="preload" as="image" href="assets/web/logo-mark.webp">
-  <link rel="stylesheet" href="styles.css?v=35">
+  <link rel="stylesheet" href="styles.css?v=36">
 </head>
 <body class="is-loading">
 
@@ -122,6 +122,7 @@
       <a href="#productos">Catálogo</a>
       <a href="#nosotros">Nosotros</a>
       <a href="#contacto">Contacto</a>
+      <a href="rastrear.html">Rastrear pedido</a>
     </nav>
     <a class="nav__cta" href="https://wa.me/528712267466" target="_blank" rel="noopener">WhatsApp</a>
     <button class="nav__cart" id="cartBtn" type="button" aria-label="Abrir carrito" aria-controls="cart" aria-expanded="false">
@@ -135,9 +136,10 @@
     <a href="#productos">Catálogo</a>
     <a href="#nosotros">Nosotros</a>
     <a href="#contacto">Contacto</a>
+    <a href="rastrear.html">Rastrear pedido</a>
   </div>
 
-  <!-- ============ CARRITO (se guarda sólo en este navegador; el pedido se envía por WhatsApp) ============ -->
+  <!-- ============ CARRITO (se guarda sólo en este navegador; se paga en pagar.html) ============ -->
   <div class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
     <div class="cart__backdrop" data-close></div>
     <div class="cart__panel">
@@ -148,8 +150,10 @@
       <ul class="cart__list" id="cartList"></ul>
       <p class="cart__empty" id="cartEmpty">Tu carrito está vacío.</p>
       <div class="cart__foot" id="cartFoot">
-        <p class="cart__note">Al enviar se abre WhatsApp con tu pedido. Ahí confirmamos disponibilidad, precio y envío.</p>
-        <a class="btn btn--light cart__send" id="cartSend" href="https://wa.me/528712267466" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+        <p class="cart__sub"><span>Subtotal</span><strong id="cartTotal"></strong></p>
+        <p class="cart__note" id="cartNote"></p>
+        <a class="btn btn--light cart__send" href="pagar.html">Finalizar pedido</a>
+        <a class="cart__clear" id="cartSend" href="https://wa.me/528712267466" target="_blank" rel="noopener">Prefiero pedir por WhatsApp</a>
         <button class="cart__clear" id="cartClear" type="button">Vaciar carrito</button>
       </div>
     </div>
@@ -219,7 +223,7 @@
         <div class="grid" id="grid">
         <!-- productos:inicio -->
         <h3 class="group" data-line="gh">HGH <span>05</span></h3>
-        <article class="card" data-line="gh" data-id="somatropin" data-name="Somatropin 10 UI" style="--i:0">
+        <article class="card" data-line="gh" data-id="somatropin" data-name="Somatropin 10 UI" data-price="700" style="--i:0">
           <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="Somatropin: ver información">
             <div class="card__flip">
               <div class="card__face card__front">
@@ -233,7 +237,7 @@
                 <p class="card__lead">Composición corporal, recuperación y vitalidad.</p>
                 <p class="card__label">Líneas de investigación</p>
                 <ul class="card__areas"><li>Masa muscular</li><li>Composición corporal</li><li>Metabolismo de la grasa</li><li>Recuperación física</li><li>Salud ósea</li></ul>
-                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+                <p class="card__note">Uso de investigación</p>
               </div>
             </div>
           </div>
@@ -241,14 +245,15 @@
             <div class="card__info">
               <h4 class="card__name">Somatropin</h4>
               <p class="card__sub">Human Growth Hormone</p>
+              <p class="card__price">$700 <small>MXN</small></p>
             </div>
             <div class="card__actions">
-              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20Somatropin%2010%20UI." target="_blank" rel="noopener">Ordenar</a>
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20Somatropin%2010%20UI." target="_blank" rel="noopener" data-order>Ordenar</a>
               <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
             </div>
           </div>
         </article>
-        <article class="card" data-line="gh" data-id="hgh-frag" data-name="HGH Frag 2 mg" style="--i:1">
+        <article class="card" data-line="gh" data-id="hgh-frag" data-name="HGH Frag 2 mg" data-price="1200" style="--i:1">
           <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="HGH Frag: ver información">
             <div class="card__flip">
               <div class="card__face card__front">
@@ -262,7 +267,7 @@
                 <p class="card__lead">Metabolismo de grasa y definición corporal.</p>
                 <p class="card__label">Líneas de investigación</p>
                 <ul class="card__areas"><li>Movilización de grasa</li><li>Metabolismo del tejido adiposo</li><li>Definición corporal</li><li>Control de grasa corporal</li></ul>
-                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+                <p class="card__note">Uso de investigación</p>
               </div>
             </div>
           </div>
@@ -270,14 +275,15 @@
             <div class="card__info">
               <h4 class="card__name">HGH Frag</h4>
               <p class="card__sub">HGH Frag 176-191</p>
+              <p class="card__price">$1,200 <small>MXN</small></p>
             </div>
             <div class="card__actions">
-              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20HGH%20Frag%202%20mg." target="_blank" rel="noopener">Ordenar</a>
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20HGH%20Frag%202%20mg." target="_blank" rel="noopener" data-order>Ordenar</a>
               <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
             </div>
           </div>
         </article>
-        <article class="card" data-line="gh" data-id="ipamorelin" data-name="Ipamorelin 5 mg" style="--i:2">
+        <article class="card" data-line="gh" data-id="ipamorelin" data-name="Ipamorelin 5 mg" data-price="1000" style="--i:2">
           <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="Ipamorelin: ver información">
             <div class="card__flip">
               <div class="card__face card__front">
@@ -291,7 +297,7 @@
                 <p class="card__lead">Recuperación, bienestar y soporte muscular.</p>
                 <p class="card__label">Líneas de investigación</p>
                 <ul class="card__areas"><li>Liberación de hormona de crecimiento</li><li>Recuperación física</li><li>Masa muscular</li><li>Rendimiento</li></ul>
-                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+                <p class="card__note">Uso de investigación</p>
               </div>
             </div>
           </div>
@@ -299,14 +305,15 @@
             <div class="card__info">
               <h4 class="card__name">Ipamorelin</h4>
               <p class="card__sub">Polvo liofilizado</p>
+              <p class="card__price">$1,000 <small>MXN</small></p>
             </div>
             <div class="card__actions">
-              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20Ipamorelin%205%20mg." target="_blank" rel="noopener">Ordenar</a>
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20Ipamorelin%205%20mg." target="_blank" rel="noopener" data-order>Ordenar</a>
               <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
             </div>
           </div>
         </article>
-        <article class="card" data-line="gh" data-id="tesamorelin" data-name="Tesamorelin 5 mg" style="--i:3">
+        <article class="card" data-line="gh" data-id="tesamorelin" data-name="Tesamorelin 5 mg" data-price="1500" style="--i:3">
           <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="Tesamorelin: ver información">
             <div class="card__flip">
               <div class="card__face card__front">
@@ -320,7 +327,7 @@
                 <p class="card__lead">Grasa abdominal y composición corporal.</p>
                 <p class="card__label">Líneas de investigación</p>
                 <ul class="card__areas"><li>Grasa visceral abdominal</li><li>Composición abdominal</li><li>Hormona de crecimiento</li><li>Medidas corporales</li></ul>
-                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+                <p class="card__note">Uso de investigación</p>
               </div>
             </div>
           </div>
@@ -328,14 +335,15 @@
             <div class="card__info">
               <h4 class="card__name">Tesamorelin</h4>
               <p class="card__sub">GHRH (1-44)</p>
+              <p class="card__price">$1,500 <small>MXN</small></p>
             </div>
             <div class="card__actions">
-              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20Tesamorelin%205%20mg." target="_blank" rel="noopener">Ordenar</a>
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20Tesamorelin%205%20mg." target="_blank" rel="noopener" data-order>Ordenar</a>
               <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
             </div>
           </div>
         </article>
-        <article class="card" data-line="gh" data-id="igf-1" data-name="IGF-1 1 mg" style="--i:4">
+        <article class="card" data-line="gh" data-id="igf-1" data-name="IGF-1 1 mg" data-price="1600" style="--i:4">
           <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="IGF-1: ver información">
             <div class="card__flip">
               <div class="card__face card__front">
@@ -349,7 +357,7 @@
                 <p class="card__lead">Desarrollo muscular y recuperación avanzada.</p>
                 <p class="card__label">Líneas de investigación</p>
                 <ul class="card__areas"><li>Crecimiento celular</li><li>Desarrollo de tejidos</li><li>Masa muscular</li><li>Recuperación y adaptación</li></ul>
-                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+                <p class="card__note">Uso de investigación</p>
               </div>
             </div>
           </div>
@@ -357,15 +365,16 @@
             <div class="card__info">
               <h4 class="card__name">IGF-1</h4>
               <p class="card__sub">Insulin-like Growth Factor 1</p>
+              <p class="card__price">$1,600 <small>MXN</small></p>
             </div>
             <div class="card__actions">
-              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20IGF-1%201%20mg." target="_blank" rel="noopener">Ordenar</a>
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20IGF-1%201%20mg." target="_blank" rel="noopener" data-order>Ordenar</a>
               <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
             </div>
           </div>
         </article>
         <h3 class="group" data-line="glp">GLP <span>03</span></h3>
-        <article class="card" data-line="glp" data-id="retatrutide" data-name="Retatrutide 10 mg" style="--i:5">
+        <article class="card" data-line="glp" data-id="retatrutide" data-name="Retatrutide 10 mg" data-price="3500" style="--i:5">
           <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="Retatrutide: ver información">
             <div class="card__flip">
               <div class="card__face card__front">
@@ -379,7 +388,7 @@
                 <p class="card__lead">Apetito y peso corporal.</p>
                 <p class="card__label">Líneas de investigación</p>
                 <ul class="card__areas"><li>Apetito y antojos</li><li>Saciedad</li><li>Peso corporal</li><li>Indicadores metabólicos</li></ul>
-                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+                <p class="card__note">Uso de investigación</p>
               </div>
             </div>
           </div>
@@ -387,14 +396,15 @@
             <div class="card__info">
               <h4 class="card__name">Retatrutide</h4>
               <p class="card__sub">GLP-1 · GIP · Glucagón</p>
+              <p class="card__price">$3,500 <small>MXN</small></p>
             </div>
             <div class="card__actions">
-              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20Retatrutide%2010%20mg." target="_blank" rel="noopener">Ordenar</a>
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20Retatrutide%2010%20mg." target="_blank" rel="noopener" data-order>Ordenar</a>
               <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
             </div>
           </div>
         </article>
-        <article class="card" data-line="glp" data-id="tirzepatide" data-name="Tirzepatide 10 mg" style="--i:6">
+        <article class="card" data-line="glp" data-id="tirzepatide" data-name="Tirzepatide 10 mg" data-price="2500" style="--i:6">
           <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="Tirzepatide: ver información">
             <div class="card__flip">
               <div class="card__face card__front">
@@ -408,7 +418,7 @@
                 <p class="card__lead">Apetito, peso y metabolismo.</p>
                 <p class="card__label">Líneas de investigación</p>
                 <ul class="card__areas"><li>Apetito</li><li>Saciedad prolongada</li><li>Peso y grasa corporal</li><li>Control de la glucosa</li></ul>
-                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+                <p class="card__note">Uso de investigación</p>
               </div>
             </div>
           </div>
@@ -416,14 +426,15 @@
             <div class="card__info">
               <h4 class="card__name">Tirzepatide</h4>
               <p class="card__sub">GIP · GLP-1</p>
+              <p class="card__price">$2,500 <small>MXN</small></p>
             </div>
             <div class="card__actions">
-              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20Tirzepatide%2010%20mg." target="_blank" rel="noopener">Ordenar</a>
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20Tirzepatide%2010%20mg." target="_blank" rel="noopener" data-order>Ordenar</a>
               <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
             </div>
           </div>
         </article>
-        <article class="card" data-line="glp" data-id="semaglutide" data-name="Semaglutide 10 mg" style="--i:7">
+        <article class="card" data-line="glp" data-id="semaglutide" data-name="Semaglutide 10 mg" data-price="2000" style="--i:7">
           <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="Semaglutide: ver información">
             <div class="card__flip">
               <div class="card__face card__front">
@@ -437,7 +448,7 @@
                 <p class="card__lead">Apetito, saciedad y peso corporal.</p>
                 <p class="card__label">Líneas de investigación</p>
                 <ul class="card__areas"><li>Hambre y antojos</li><li>Saciedad</li><li>Peso corporal</li><li>Control de la glucosa</li></ul>
-                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+                <p class="card__note">Uso de investigación</p>
               </div>
             </div>
           </div>
@@ -445,15 +456,16 @@
             <div class="card__info">
               <h4 class="card__name">Semaglutide</h4>
               <p class="card__sub">GLP-1</p>
+              <p class="card__price">$2,000 <small>MXN</small></p>
             </div>
             <div class="card__actions">
-              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20Semaglutide%2010%20mg." target="_blank" rel="noopener">Ordenar</a>
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20Semaglutide%2010%20mg." target="_blank" rel="noopener" data-order>Ordenar</a>
               <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
             </div>
           </div>
         </article>
         <h3 class="group" data-line="metabolico">Metabólico <span>04</span></h3>
-        <article class="card" data-line="metabolico" data-id="mots-c" data-name="MOTS-C 10 mg" style="--i:8">
+        <article class="card" data-line="metabolico" data-id="mots-c" data-name="MOTS-C 10 mg" data-price="1700" style="--i:8">
           <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="MOTS-C: ver información">
             <div class="card__flip">
               <div class="card__face card__front">
@@ -467,7 +479,7 @@
                 <p class="card__lead">Energía celular, resistencia y metabolismo.</p>
                 <p class="card__label">Líneas de investigación</p>
                 <ul class="card__areas"><li>Energía celular</li><li>Uso de glucosa muscular</li><li>Adaptación al ejercicio</li><li>Flexibilidad metabólica</li></ul>
-                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+                <p class="card__note">Uso de investigación</p>
               </div>
             </div>
           </div>
@@ -475,14 +487,15 @@
             <div class="card__info">
               <h4 class="card__name">MOTS-C</h4>
               <p class="card__sub">Polvo liofilizado</p>
+              <p class="card__price">$1,700 <small>MXN</small></p>
             </div>
             <div class="card__actions">
-              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20MOTS-C%2010%20mg." target="_blank" rel="noopener">Ordenar</a>
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20MOTS-C%2010%20mg." target="_blank" rel="noopener" data-order>Ordenar</a>
               <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
             </div>
           </div>
         </article>
-        <article class="card" data-line="metabolico" data-id="nad" data-name="NAD+ 500 mg" style="--i:9">
+        <article class="card" data-line="metabolico" data-id="nad" data-name="NAD+ 500 mg" data-price="2000" style="--i:9">
           <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="NAD+: ver información">
             <div class="card__flip">
               <div class="card__face card__front">
@@ -496,7 +509,7 @@
                 <p class="card__lead">Energía celular y vitalidad.</p>
                 <p class="card__label">Líneas de investigación</p>
                 <ul class="card__areas"><li>Producción de energía celular</li><li>Metabolismo celular</li><li>Reparación celular</li><li>Estrés oxidativo</li></ul>
-                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+                <p class="card__note">Uso de investigación</p>
               </div>
             </div>
           </div>
@@ -504,14 +517,15 @@
             <div class="card__info">
               <h4 class="card__name">NAD+</h4>
               <p class="card__sub">Nicotinamide Adenine Dinucleotide</p>
+              <p class="card__price">$2,000 <small>MXN</small></p>
             </div>
             <div class="card__actions">
-              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20NAD%2B%20500%20mg." target="_blank" rel="noopener">Ordenar</a>
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20NAD%2B%20500%20mg." target="_blank" rel="noopener" data-order>Ordenar</a>
               <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
             </div>
           </div>
         </article>
-        <article class="card" data-line="metabolico" data-id="hcg" data-name="HCG 5000 UI" style="--i:10">
+        <article class="card" data-line="metabolico" data-id="hcg" data-name="HCG 5000 UI" data-price="1200" style="--i:10">
           <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="HCG 5000 UI: ver información">
             <div class="card__flip">
               <div class="card__face card__front">
@@ -525,7 +539,7 @@
                 <p class="card__lead">Soporte hormonal y función reproductiva.</p>
                 <p class="card__label">Líneas de investigación</p>
                 <ul class="card__areas"><li>Función testicular</li><li>Producción de testosterona</li><li>Fertilidad</li><li>Función reproductiva masculina</li></ul>
-                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+                <p class="card__note">Uso de investigación</p>
               </div>
             </div>
           </div>
@@ -533,14 +547,15 @@
             <div class="card__info">
               <h4 class="card__name">HCG 5000 UI</h4>
               <p class="card__sub">Human Chorionic Gonadotropin</p>
+              <p class="card__price">$1,200 <small>MXN</small></p>
             </div>
             <div class="card__actions">
-              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20HCG%205000%20UI." target="_blank" rel="noopener">Ordenar</a>
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20HCG%205000%20UI." target="_blank" rel="noopener" data-order>Ordenar</a>
               <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
             </div>
           </div>
         </article>
-        <article class="card" data-line="metabolico" data-id="ss-31" data-name="SS-31 5 mg" style="--i:11">
+        <article class="card" data-line="metabolico" data-id="ss-31" data-name="SS-31 5 mg" data-price="1800" style="--i:11">
           <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="SS-31: ver información">
             <div class="card__flip">
               <div class="card__face card__front">
@@ -554,7 +569,7 @@
                 <p class="card__lead">Función mitocondrial.</p>
                 <p class="card__label">Líneas de investigación</p>
                 <ul class="card__areas"><li>Función mitocondrial</li><li>Energía celular</li><li>Rendimiento</li><li>Desempeño cognitivo</li></ul>
-                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+                <p class="card__note">Uso de investigación</p>
               </div>
             </div>
           </div>
@@ -562,15 +577,16 @@
             <div class="card__info">
               <h4 class="card__name">SS-31</h4>
               <p class="card__sub">Elamipretide</p>
+              <p class="card__price">$1,800 <small>MXN</small></p>
             </div>
             <div class="card__actions">
-              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20SS-31%205%20mg." target="_blank" rel="noopener">Ordenar</a>
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20SS-31%205%20mg." target="_blank" rel="noopener" data-order>Ordenar</a>
               <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
             </div>
           </div>
         </article>
         <h3 class="group" data-line="health">Health <span>06</span></h3>
-        <article class="card" data-line="health" data-id="bpc-157" data-name="BPC 157 5 mg" style="--i:12">
+        <article class="card" data-line="health" data-id="bpc-157" data-name="BPC 157 5 mg" data-price="1200" style="--i:12">
           <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="BPC 157: ver información">
             <div class="card__flip">
               <div class="card__face card__front">
@@ -584,7 +600,7 @@
                 <p class="card__lead">Recuperación de tejidos, tendones y movilidad.</p>
                 <p class="card__label">Líneas de investigación</p>
                 <ul class="card__areas"><li>Reparación de tejidos</li><li>Tendones y ligamentos</li><li>Tejidos blandos</li><li>Movilidad</li></ul>
-                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+                <p class="card__note">Uso de investigación</p>
               </div>
             </div>
           </div>
@@ -592,14 +608,15 @@
             <div class="card__info">
               <h4 class="card__name">BPC 157</h4>
               <p class="card__sub">Pentadecapéptido · 15 aminoácidos</p>
+              <p class="card__price">$1,200 <small>MXN</small></p>
             </div>
             <div class="card__actions">
-              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20BPC%20157%205%20mg." target="_blank" rel="noopener">Ordenar</a>
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20BPC%20157%205%20mg." target="_blank" rel="noopener" data-order>Ordenar</a>
               <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
             </div>
           </div>
         </article>
-        <article class="card" data-line="health" data-id="tb-500" data-name="TB 500 5 mg" style="--i:13">
+        <article class="card" data-line="health" data-id="tb-500" data-name="TB 500 5 mg" data-price="1000" style="--i:13">
           <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="TB 500: ver información">
             <div class="card__flip">
               <div class="card__face card__front">
@@ -613,7 +630,7 @@
                 <p class="card__lead">Movilidad, reparación y recuperación física.</p>
                 <p class="card__label">Líneas de investigación</p>
                 <ul class="card__areas"><li>Reparación de tejidos</li><li>Movilidad celular</li><li>Músculos y tejidos blandos</li><li>Flexibilidad</li></ul>
-                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+                <p class="card__note">Uso de investigación</p>
               </div>
             </div>
           </div>
@@ -621,14 +638,15 @@
             <div class="card__info">
               <h4 class="card__name">TB 500</h4>
               <p class="card__sub">Thymosin Beta-4</p>
+              <p class="card__price">$1,000 <small>MXN</small></p>
             </div>
             <div class="card__actions">
-              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20TB%20500%205%20mg." target="_blank" rel="noopener">Ordenar</a>
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20TB%20500%205%20mg." target="_blank" rel="noopener" data-order>Ordenar</a>
               <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
             </div>
           </div>
         </article>
-        <article class="card" data-line="health" data-id="bpc-tb" data-name="BPC 157 + TB 500" style="--i:14">
+        <article class="card" data-line="health" data-id="bpc-tb" data-name="BPC 157 + TB 500" data-price="1800" style="--i:14">
           <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="BPC 157 + TB 500: ver información">
             <div class="card__flip">
               <div class="card__face card__front">
@@ -642,7 +660,7 @@
                 <p class="card__lead">Soporte de tejidos.</p>
                 <p class="card__label">Líneas de investigación</p>
                 <ul class="card__areas"><li>Reparación y recuperación de tejidos</li><li>Soporte articular</li><li>Soporte muscular</li></ul>
-                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+                <p class="card__note">Uso de investigación</p>
               </div>
             </div>
           </div>
@@ -650,14 +668,15 @@
             <div class="card__info">
               <h4 class="card__name">BPC 157 + TB 500</h4>
               <p class="card__sub">Pentadecapéptido · Thymosin Beta-4</p>
+              <p class="card__price">$1,800 <small>MXN</small></p>
             </div>
             <div class="card__actions">
-              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20BPC%20157%20%2B%20TB%20500." target="_blank" rel="noopener">Ordenar</a>
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20BPC%20157%20%2B%20TB%20500." target="_blank" rel="noopener" data-order>Ordenar</a>
               <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
             </div>
           </div>
         </article>
-        <article class="card" data-line="health" data-id="ghk-cu" data-name="GHK-Cu 50 mg" style="--i:15">
+        <article class="card" data-line="health" data-id="ghk-cu" data-name="GHK-Cu 50 mg" data-price="1400" style="--i:15">
           <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="GHK-Cu: ver información">
             <div class="card__flip">
               <div class="card__face card__front">
@@ -671,7 +690,7 @@
                 <p class="card__lead">Piel firme, renovación y apariencia saludable.</p>
                 <p class="card__label">Líneas de investigación</p>
                 <ul class="card__areas"><li>Colágeno y elastina</li><li>Firmeza de la piel</li><li>Elasticidad e hidratación</li><li>Folículos capilares</li></ul>
-                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+                <p class="card__note">Uso de investigación</p>
               </div>
             </div>
           </div>
@@ -679,14 +698,15 @@
             <div class="card__info">
               <h4 class="card__name">GHK-Cu</h4>
               <p class="card__sub">Copper Glycyl-Histidyl-Lysine</p>
+              <p class="card__price">$1,400 <small>MXN</small></p>
             </div>
             <div class="card__actions">
-              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20GHK-Cu%2050%20mg." target="_blank" rel="noopener">Ordenar</a>
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20GHK-Cu%2050%20mg." target="_blank" rel="noopener" data-order>Ordenar</a>
               <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
             </div>
           </div>
         </article>
-        <article class="card" data-line="health" data-id="glow" data-name="GLOW 70 mg" style="--i:16">
+        <article class="card" data-line="health" data-id="glow" data-name="GLOW 70 mg" data-price="3000" style="--i:16">
           <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="GLOW: ver información">
             <div class="card__flip">
               <div class="card__face card__front">
@@ -700,7 +720,7 @@
                 <p class="card__lead">Piel, firmeza y recuperación.</p>
                 <p class="card__label">Líneas de investigación</p>
                 <ul class="card__areas"><li>Colágeno y elastina</li><li>Firmeza de la piel</li><li>Reparación de tejidos</li><li>Líneas de expresión</li></ul>
-                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+                <p class="card__note">Uso de investigación</p>
               </div>
             </div>
           </div>
@@ -708,14 +728,15 @@
             <div class="card__info">
               <h4 class="card__name">GLOW</h4>
               <p class="card__sub">GHK-Cu · TB 500 · BPC 157</p>
+              <p class="card__price">$3,000 <small>MXN</small></p>
             </div>
             <div class="card__actions">
-              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20GLOW%2070%20mg." target="_blank" rel="noopener">Ordenar</a>
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20GLOW%2070%20mg." target="_blank" rel="noopener" data-order>Ordenar</a>
               <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
             </div>
           </div>
         </article>
-        <article class="card" data-line="health" data-id="klow" data-name="KLOW 80 mg" style="--i:17">
+        <article class="card" data-line="health" data-id="klow" data-name="KLOW 80 mg" data-price="3500" style="--i:17">
           <div class="card__media" role="button" tabindex="0" aria-pressed="false" aria-label="KLOW: ver información">
             <div class="card__flip">
               <div class="card__face card__front">
@@ -729,7 +750,7 @@
                 <p class="card__lead">Fórmula multicomponente.</p>
                 <p class="card__label">Líneas de investigación</p>
                 <ul class="card__areas"><li>Bienestar integral</li><li>Rendimiento</li><li>Mecanismos combinados</li></ul>
-                <p class="card__note">Sólo investigación · No apto para consumo humano</p>
+                <p class="card__note">Uso de investigación</p>
               </div>
             </div>
           </div>
@@ -737,9 +758,10 @@
             <div class="card__info">
               <h4 class="card__name">KLOW</h4>
               <p class="card__sub">GHK-Cu · TB 500 · BPC 157 · KPV</p>
+              <p class="card__price">$3,500 <small>MXN</small></p>
             </div>
             <div class="card__actions">
-              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20KLOW%2080%20mg." target="_blank" rel="noopener">Ordenar</a>
+              <a class="card__btn card__btn--order" href="https://wa.me/528712267466?text=Hola%2C%20quiero%20ordenar%3A%20KLOW%2080%20mg." target="_blank" rel="noopener" data-order>Ordenar</a>
               <button type="button" class="card__btn card__btn--add" data-add>Añadir<span class="hide-xs">&nbsp;al carrito</span></button>
             </div>
           </div>
@@ -768,30 +790,32 @@
       <div class="wrap">
         <div class="section-head">
           <span class="idx">02</span>
-          <span class="eyebrow">Estándar</span>
+          <span class="eyebrow">Confianza</span>
         </div>
+        <h2 class="title quality__title reveal">Por qué comprar con Genexyz.</h2>
         <div class="quality__grid">
           <article class="reveal">
             <span class="q-n">/01</span>
-            <h3>Grado investigación</h3>
-            <p>Síntesis validada por HPLC y EM.</p>
+            <h3>Calidad comprobada por laboratorios</h3>
+            <p>Pureza ≥99% por HPLC y EM, verificada en cada lote.</p>
           </article>
           <article class="reveal">
             <span class="q-n">/02</span>
-            <h3>Pureza ≥99%</h3>
-            <p>Verificada en cada lote.</p>
+            <h3>Llega en buenas condiciones</h3>
+            <p>Envío en un día laborable. Gratis en pedidos mayores a $5,000.</p>
           </article>
           <article class="reveal">
             <span class="q-n">/03</span>
-            <h3>Envío en un día laborable</h3>
-            <p>Gratis en pedidos mayores a $5,000.</p>
+            <h3>Te atiende el coach personalmente</h3>
+            <p>Escríbele por WhatsApp y resuelve tus dudas.</p>
           </article>
           <article class="reveal">
             <span class="q-n">/04</span>
             <h3>Pago seguro</h3>
-            <p>Pasarelas cifradas.</p>
+            <p><!-- pago:texto -->Confirmamos contigo el total y la forma de pago antes de cobrar.<!-- /pago:texto --></p>
           </article>
         </div>
+        <!-- pago:formas --><!-- /pago:formas -->
       </div>
     </section>
 
@@ -826,9 +850,11 @@
   <footer class="footer">
     <div class="wrap footer__inner">
       <img src="assets/web/logo.webp" alt="GNXYZ Elite Bodies" class="footer__logo" loading="lazy" width="840" height="197">
-      <p class="footer__legal">Productos para uso exclusivo de investigación en laboratorio. No aptos para consumo humano ni animal. No destinados a diagnosticar, tratar, curar o prevenir enfermedades. La información de este sitio no es consejo médico. Sitio sólo para mayores de 18 años.</p>
+      <p class="footer__legal">Productos para uso exclusivo de investigación en laboratorio. No destinados a diagnosticar, tratar, curar o prevenir enfermedades. La información de este sitio no es consejo médico. Sitio sólo para mayores de 18 años.</p>
       <nav class="footer__links" aria-label="Legal">
+        <a href="rastrear.html">Rastrear pedido</a>
         <a href="politicas.html#terminos">Términos de uso</a>
+        <a href="politicas.html#envios">Envíos y devoluciones</a>
         <a href="politicas.html#privacidad">Aviso de privacidad</a>
         <a href="politicas.html#aviso-legal">Aviso legal</a>
         <a href="politicas.html#propiedad">Propiedad intelectual</a>
@@ -840,6 +866,6 @@
     </div>
   </footer>
 
-  <script src="main.js?v=29"></script>
+  <script src="main.js?v=31"></script>
 </body>
 </html>

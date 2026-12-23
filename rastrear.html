@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rastrear pedido | GNXYZ</title>
+  <meta name="description" content="Consulta en qué va tu pedido de GNXYZ con tu número de pedido y tu correo.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://gnxpeptidos.com/rastrear.html">
+  <meta name="theme-color" content="#080808">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/web/icon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/web/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/web/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,300..700;1,100..125,300..700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=36">
+</head>
+<body class="shop">
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora__layer aurora__layer--violet" style="opacity:.6">
+      <i class="blob blob--v1"></i><i class="blob blob--v2"></i><i class="blob blob--v3"></i>
+    </div>
+    <div class="aurora__grain"></div>
+  </div>
+
+  <header class="shop__nav wrap">
+    <a href="index.html" aria-label="GNXYZ, inicio"><img src="assets/web/logo-mark.webp" alt="GNXYZ" width="166" height="30"></a>
+    <a class="shop__back" href="index.html#productos">Seguir comprando</a>
+  </header>
+
+  <main class="shop__main wrap">
+    <p class="shop__aviso" id="aviso" role="alert" hidden></p>
+    <h1 class="shop__title">Rastrear <span class="italic">pedido.</span></h1>
+    <p class="shop__lead" id="gracias" hidden>Gracias por tu compra. Guarda tu número de pedido.</p>
+    <p class="shop__lead" id="sinApi" hidden>Escríbenos por <a href="https://wa.me/528712267466" target="_blank" rel="noopener">WhatsApp</a> y te decimos en qué va tu pedido.</p>
+
+    <form class="busca" id="rastrear" hidden>
+      <label class="f"><span>Número de pedido</span><input name="pedido" placeholder="GNX-XXXXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="12"></label>
+      <label class="f"><span>Correo con el que compraste</span><input name="correo" type="email" autocomplete="email" inputmode="email" required maxlength="200"></label>
+      <button class="btn btn--light" id="rastrearBtn" type="submit">Buscar pedido</button>
+      <p class="shop__error" id="rastrearError" role="alert" hidden></p>
+    </form>
+
+    <section class="resultado" id="resultado" aria-live="polite" hidden>
+      <p class="eyebrow" id="resPedido"></p>
+      <h2 class="resultado__t" id="resTitulo"></h2>
+      <p class="shop__lead" id="resDetalle"></p>
+      <ol class="pasos" id="resPasos"></ol>
+      <div class="resultado__guia" id="resGuia" hidden>
+        <span class="label">Guía de envío</span>
+        <strong id="resGuiaTexto"></strong>
+        <a id="resGuiaLink" target="_blank" rel="noopener">Ver en la paquetería</a>
+      </div>
+      <div class="resultado__pie">
+        <ul id="resLista"></ul>
+        <strong id="resTotal"></strong>
+      </div>
+      <a class="resultado__ayuda" id="resAyuda" target="_blank" rel="noopener">¿Dudas? Escríbenos por WhatsApp</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <nav class="footer__links" aria-label="Legal">
+        <a href="rastrear.html">Rastrear pedido</a>
+        <a href="politicas.html#terminos">Términos de uso</a>
+        <a href="politicas.html#envios">Envíos y devoluciones</a>
+        <a href="politicas.html#privacidad">Aviso de privacidad</a>
+      </nav>
+      <div class="footer__bottom"><span>© 2026 GNXYZ — Todos los derechos reservados</span></div>
+    </div>
+  </footer>
+  <script src="tienda.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+{
+ "api": "",
+ "envio": {
+  "gratisDesde": 5000,
+  "zonas": [
+   {
+    "nombre": "La Laguna",
+    "costo": null,
+    "estados": [
+     "Coahuila",
+     "Durango"
+    ],
+    "cp": [
+     "270",
+     "271",
+     "272",
+     "273",
+     "274",
+     "350",
+     "351"
+    ]
+   },
+   {
+    "nombre": "Norte",
+    "costo": null,
+    "estados": [
+     "Coahuila",
+     "Durango",
+     "Nuevo León",
+     "Tamaulipas",
+     "Chihuahua",
+     "Zacatecas",
+     "San Luis Potosí",
+     "Sinaloa",
+     "Sonora",
+     "Baja California",
+     "Baja California Sur"
+    ]
+   },
+   {
+    "nombre": "Centro y occidente",
+    "costo": null,
+    "estados": [
+     "Aguascalientes",
+     "Jalisco",
+     "Colima",
+     "Nayarit",
+     "Michoacán",
+     "Guanajuato",
+     "Querétaro",
+     "Hidalgo",
+     "Estado de México",
+     "Ciudad de México",
+     "Morelos",
+     "Tlaxcala",
+     "Puebla"
+    ]
+   },
+   {
+    "nombre": "Sur y sureste",
+    "costo": null,
+    "estados": [
+     "Guerrero",
+     "Oaxaca",
+     "Veracruz",
+     "Chiapas",
+     "Tabasco",
+     "Campeche",
+     "Yucatán",
+     "Quintana Roo"
+    ]
+   }
+  ]
+ },
+ "productos": [
+  {
+   "id": "somatropin",
+   "nombre": "Somatropin 10 UI",
+   "precio": 700,
+   "img": "somatropin",
+   "online": false
+  },
+  {
+   "id": "hgh-frag",
+   "nombre": "HGH Frag 2 mg",
+   "precio": 1200,
+   "img": "hgh-frag",
+   "online": true
+  },
+  {
+   "id": "ipamorelin",
+   "nombre": "Ipamorelin 5 mg",
+   "precio": 1000,
+   "img": "ipamorelin",
+   "online": true
+  },
+  {
+   "id": "tesamorelin",
+   "nombre": "Tesamorelin 5 mg",
+   "precio": 1500,
+   "img": "tesamorelin",
+   "online": false
+  },
+  {
+   "id": "igf-1",
+   "nombre": "IGF-1 1 mg",
+   "precio": 1600,
+   "img": "igf1",
+   "online": false
+  },
+  {
+   "id": "retatrutide",
+   "nombre": "Retatrutide 10 mg",
+   "precio": 3500,
+   "img": "reta",
+   "online": false
+  },
+  {
+   "id": "tirzepatide",
+   "nombre": "Tirzepatide 10 mg",
+   "precio": 2500,
+   "img": "tirzepatide",
+   "online": false
+  },
+  {
+   "id": "semaglutide",
+   "nombre": "Semaglutide 10 mg",
+   "precio": 2000,
+   "img": "semaglutide",
+   "online": false
+  },
+  {
+   "id": "mots-c",
+   "nombre": "MOTS-C 10 mg",
+   "precio": 1700,
+   "img": "mots-c",
+   "online": true
+  },
+  {
+   "id": "nad",
+   "nombre": "NAD+ 500 mg",
+   "precio": 2000,
+   "img": "nad",
+   "online": true
+  },
+  {
+   "id": "hcg",
+   "nombre": "HCG 5000 UI",
+   "precio": 1200,
+   "img": "hcg",
+   "online": false
+  },
+  {
+   "id": "ss-31",
+   "nombre": "SS-31 5 mg",
+   "precio": 1800,
+   "img": "ss31",
+   "online": true
+  },
+  {
+   "id": "bpc-157",
+   "nombre": "BPC 157 5 mg",
+   "precio": 1200,
+   "img": "bpc-157",
+   "online": true
+  },
+  {
+   "id": "tb-500",
+   "nombre": "TB 500 5 mg",
+   "precio": 1000,
+   "img": "tb-500",
+   "online": true
+  },
+  {
+   "id": "bpc-tb",
+   "nombre": "BPC 157 + TB 500",
+   "precio": 1800,
+   "img": "bpc-tb",
+   "online": true
+  },
+  {
+   "id": "ghk-cu",
+   "nombre": "GHK-Cu 50 mg",
+   "precio": 1400,
+   "img": "ghk-cu",
+   "online": true
+  },
+  {
+   "id": "glow",
+   "nombre": "GLOW 70 mg",
+   "precio": 3000,
+   "img": "glow",
+   "online": true
+  },
+  {
+   "id": "klow",
+   "nombre": "KLOW 80 mg",
+   "precio": 3500,
+   "img": "klow",
+   "online": true
+  }
+ ]
+}

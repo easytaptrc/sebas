@@ -33,9 +33,12 @@
     });
   });
 
-  // Carrito: se guarda sólo en este navegador; el pedido se envía por WhatsApp.
+  // Carrito: se guarda sólo en este navegador; se paga en pagar.html (o se manda por WhatsApp).
   const CART_KEY = "gnxyz-carrito";
   const known = new Map($$(".card").map((c) => [c.dataset.id, c.dataset.name]));
+  const price = new Map($$(".card").map((c) => [c.dataset.id, +c.dataset.price]));
+  const pesos = (n) => "$" + n.toLocaleString("es-MX");
+  const GRATIS = 5000; // envío gratis desde (igual que en tienda.json)
   let cart = [];
   try { cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]"); } catch (e) { cart = []; }
   cart = Array.isArray(cart)
@@ -60,6 +63,9 @@
       const name = document.createElement("span");
       name.className = "cart__name";
       name.textContent = known.get(it.id);
+      const cost = document.createElement("span");
+      cost.className = "cart__price";
+      cost.textContent = pesos(price.get(it.id) * it.qty);
       const qty = document.createElement("div");
       qty.className = "cart__qty";
       qty.innerHTML = '<button type="button" data-q="-1" aria-label="Quitar uno">−</button><span></span><button type="button" data-q="1" aria-label="Agregar uno">+</button>';
@@ -69,9 +75,12 @@
       rm.className = "cart__rm";
       rm.dataset.rm = "";
       rm.textContent = "Quitar";
-      li.append(name, qty, rm);
+      li.append(name, cost, qty, rm);
       return li;
     }));
+    const sub = cart.reduce((s, it) => s + price.get(it.id) * it.qty, 0);
+    $("#cartTotal").textContent = `${pesos(sub)} MXN`;
+    $("#cartNote").textContent = sub >= GRATIS ? "Tu envío es gratis." : `El envío depende de tu zona. Te faltan ${pesos(GRATIS - sub)} para que sea gratis.`;
     cartEmpty.hidden = cart.length > 0;
     cartFoot.hidden = cart.length === 0;
     cartSend.href = `https://wa.me/${WA}?text=${encodeURIComponent(cartMessage())}`;
@@ -129,6 +138,15 @@
   $("#toastOpen").addEventListener("click", () => { toast.classList.remove("is-on"); openCart(); });
 
   $("#grid").addEventListener("click", (e) => {
+    // Ordenar: lo pone en el carrito (si no estaba) y va directo a finalizar
+    const order = e.target.closest("[data-order]");
+    if (order) {
+      e.preventDefault();
+      const { id } = order.closest(".card").dataset;
+      if (!cart.some((x) => x.id === id)) addToCart(id);
+      location.href = "pagar.html";
+      return;
+    }
     const btn = e.target.closest("[data-add]");
     if (!btn) return;
     const card = btn.closest(".card");
@@ -141,6 +159,8 @@
     cartBtn.classList.add("is-bump");
   });
   renderCart();
+  // al volver con "atrás" desde pagar.html, el carrito se vuelve a leer
+  addEventListener("pageshow", (e) => { if (e.persisted) location.reload(); });
 
   /* ---------------------------------------------------------
      Loader (más corto: sólo espera el logo y los 3 viales de portada)
